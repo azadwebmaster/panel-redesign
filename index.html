@@ -2695,4 +2695,102 @@ input:where([type='file']):focus {
   </script>
 
 
+<!-- extra:start -->
+<style>
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;min-width:36px;padding:0 8px;border-radius:12px;border:1px solid #434655;background:#1D1F27;color:#C3C6D7;font-size:12px;font-weight:600}
+.x-btn[aria-pressed="true"]{border-color:#10B981;color:#10B981}
+#x-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 20px;background:#452700;color:#FDE68A;font-size:13px;line-height:22px}
+#x-banner button{font-size:18px;min-width:32px;min-height:32px}
+#support-input{min-width:0}
+#x-toast{position:fixed;inset-inline:16px;bottom:84px;margin:auto;max-width:420px;z-index:60;padding:12px 16px;border-radius:12px;background:#064E3B;color:#A7F3D0;text-align:center;font-size:14px;box-shadow:0 8px 24px #0006}
+html.light .x-btn{background:#EDEDF9;border-color:#C3C6D7;color:#434655}
+html.light .x-btn[aria-pressed="true"]{border-color:#047857;color:#047857}
+html.light #x-banner{background:#FEF3C7;color:#92400E}
+html[dir=ltr] .text-right{text-align:left}
+html[dir=ltr] aside{border-left-width:0;border-right-width:1px}
+html[dir=ltr] .material-symbols-outlined.x-flip{transform:scaleX(-1)}
+@media(max-width:420px){header .gap-2{gap:4px}header{padding-inline:12px!important}.x-btn{min-width:32px;height:34px;padding:0 6px}header button.w-9{width:32px}header span.truncate{font-size:12px;line-height:17px;white-space:normal}}
+</style>
+<script>
+(()=>{
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const header=document.querySelector('header'),box=header.lastElementChild;
+const mk=(html,label,fn)=>{const b=document.createElement('button');b.type='button';b.className='x-btn';b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=fn;box.prepend(b);return b};
+
+/* announcement */
+const banner=document.createElement('div');banner.id='x-banner';
+banner.innerHTML='<span>📢 شروع تمرینات از امروز می باشد , فعلا نیاز به گفتن ذکر داخل سامانه نیست</span><button type="button" aria-label="بستن">×</button>';
+banner.querySelector('button').onclick=()=>banner.hidden=true;
+header.after(banner);
+
+/* notifications */
+let timer;
+const toast=msg=>{let t=document.getElementById('x-toast');if(!t){t=document.createElement('div');t.id='x-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,4000)};
+const can=()=>'Notification' in window;
+let on=store.get('x-notif')!=='off';
+const bell=mk('🔔','اعلان‌ها',async()=>{
+  const granted=can()&&Notification.permission==='granted';
+  if(on&&(granted||!can())){on=false;store.set('x-notif','off');paint();toast('اعلان‌ها خاموش شد');return}
+  on=true;store.set('x-notif','on');
+  let p=can()?Notification.permission:'unsupported';
+  if(p==='default'){try{p=await Notification.requestPermission()}catch(e){}}
+  paint();toast(p==='granted'?'اعلان‌ها روشن شد':'اعلان داخل صفحه روشن است؛ مرورگر اجازه‌ی اعلان بیرونی نداد')});
+const paint=()=>bell.setAttribute('aria-pressed',String(on&&(!can()||Notification.permission==='granted')));
+paint();
+const notify=msg=>{if(!on)return;toast(msg);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+  try{if(can()&&Notification.permission==='granted')new Notification(lang==='en'?tr(msg):msg)}catch(e){}};
+const inc=window.incrementZekr;
+window.incrementZekr=()=>{const before=zekrCount;inc();if(before<100&&zekrCount===100)notify('🔔 به ۱۰۰ رسیدید. قبول باشد 🤍')};
+
+/* language */
+const D={"روزانه ۵ دقیقه به تقارن الگوها بنگرید.": "Look at the symmetry of the patterns for 5 minutes a day.", "پنل یکپارچه اعضای گروه نمونه — نسخه کامل": "Sample group members panel — full version", "گروه نمونه": "Sample group", "پنل یکپارچه روزانه": "Daily all-in-one panel", "پنل اعضای گروه نمونه": "Sample group members panel", "· کاربر نمونه · نسخه یکپارچه": "· Sample user · unified version", "کاربر نمونه": "Sample user", "ک": "S", "sample.user · گروه نمونه": "sample.user · Sample group", "منوی اصلی": "Main menu", "ناوبری موبایل": "Mobile navigation", "ذکر من": "My dhikr", "خودسازی": "Self-growth", "گزارش من": "My report", "تمرینات": "Practices", "پشتیبانی": "Support", "حساب": "Account", "حالت روشن": "Light mode", "حالت تاریک": "Dark mode", "تغییر تم روشن و تاریک": "Toggle light and dark theme", "راهنما": "Help", "تغییر زبان": "Change language", "اعلان‌ها": "Notifications", "بستن": "Close", "📢 شروع تمرینات از امروز می باشد , فعلا نیاز به گفتن ذکر داخل سامانه نیست": "📢 Practices start today. For now there is no need to recite the dhikr inside the system.", "اعلان‌ها خاموش شد": "Notifications off", "اعلان‌ها روشن شد": "Notifications on", "اعلان داخل صفحه روشن است؛ مرورگر اجازه‌ی اعلان بیرونی نداد": "In-page alerts are on; the browser did not allow system notifications", "🔔 به ۱۰۰ رسیدید. قبول باشد 🤍": "🔔 You reached 100. May it be accepted 🤍", "مسیر روزانه امروز": "Today's path", "ذکر روزانه": "Daily dhikr", "جدول خودسازی": "Self-growth table", "تمرین‌های امروز": "Today's practices", "ذکر امروز · هدف ۱۰۰ مرتبه": "Today's dhikr · goal 100", "با هر تکرار دکمه زیر را لمس کنید تا شمارش روزانه ثبت شود.": "Tap the button below with each repetition to count it.", "پیشرفت امروز": "Today's progress", "لمس برای شمارش": "Tap to count", "کاهش ۱": "Minus 1", "بازنشانی": "Reset", "ادامه به خودسازی": "Continue to self-growth", "جدول خودسازی روزانه": "Daily self-growth table", "همه با هم": "All at once", "یکی‌یکی": "One by one", "ماه قبل": "Previous month", "ماه بعد": "Next month", "تقویم ماهانه": "Monthly calendar", "بستن تقویم": "Close calendar", "شنبه": "Sat", "یک‌شنبه": "Sun", "دوشنبه": "Mon", "سه‌شنبه": "Tue", "چهارشنبه": "Wed", "پنج‌شنبه": "Thu", "جمعه": "Fri", "ش": "Sa", "۱ش": "Su", "۲ش": "Mo", "۳ش": "Tu", "۴ش": "We", "۵ش": "Th", "ج": "Fr", "مهر": "Mehr", "آبان": "Aban", "آذر": "Azar", "دی": "Dey", "در حال ثبت و تغییر (پس از ثبت نهایی قفل می‌شود).": "open for changes (locks after final save).", "مهلت ثبت گذشته و قفل است؛ برای ثبت جبرانی باز کنید.": "deadline passed and locked; unlock to fill it in late.", "ثبت و قفل شده (طبق قانون، تغییر فقط با بازگشایی مجاز است).": "saved and locked (unlock to change).", "ثبت و تغییر تا پایان روز آزاد است.": "you can change it until the end of the day.", "در حال ثبت": "In progress", "قابل ویرایش": "Editable", "ثبت نهایی امروز": "Save today", "ذخیره و قفل روز": "Save and lock day", "انجام‌نشده · قفل": "Missed · locked", "باز کردن برای ثبت جبرانی": "Unlock to fill in late", "ثبت‌شده · قفل": "Saved · locked", "باز کردن برای ویرایش": "Unlock to edit", "ثبت‌شده امروز:": "Marked today:", "همه (۲۵)": "All (25)", "خوب‌ها (۵)": "Good (5)", "مراقبتی‌ها (۲۰)": "To watch (20)", "صفت خوب": "Good trait", "صفت مراقبتی": "Trait to watch", "بله": "Yes", "خیر": "No", "موفق بودم": "I did well", "نیاز به مراقبت": "Needs care", "قبلی": "Previous", "بعدی": "Next", "خوش‌خلقی و گشاده‌رویی": "Good temper and warmth", "ادای امانت و راستگویی": "Trustworthiness and honesty", "شکرگزاری زبانی و قلبی": "Gratitude in word and heart", "یاری رساندن به دیگران": "Helping others", "فروتنی و تواضع در رفتار": "Humility", "غیبت و بدگویی پشت سر دیگران": "Backbiting", "خشم و تندخویی ناگهانی": "Sudden anger", "حسادت و چشم‌تنگی": "Envy", "دروغ‌گویی یا مبالغه": "Lying or exaggeration", "تکبر و خودبرتربینی": "Arrogance", "سرزنش و قضاوت عجولانه": "Hasty blame and judgement", "اسراف در وقت و مال": "Wasting time and money", "بدبینی و سوءظن": "Suspicion", "تعلل و تنبلی در وظایف": "Procrastination and laziness", "سخن‌چینی و فاش کردن راز": "Gossip and revealing secrets", "فحاشی و کلام زشت": "Foul language", "ریاکاری و جلب توجه": "Showing off", "طمع و حرص بی‌جا": "Greed", "کینه و نبخشیدن": "Grudges", "ناامیدی و شکایت مداوم": "Despair and constant complaining", "بیهوده‌گویی و پرحرفی": "Idle talk", "بی‌توجهی به حقوق خانواده": "Neglecting family", "تمسخر و تحقیر دیگران": "Mocking others", "عجله و بی‌صبری": "Haste and impatience", "پیمان‌شکنی و خلف وعده": "Breaking promises", "گزارش عملکرد و روند": "Performance and trends", "هفته جاری": "This week", "میانگین ذکر روزانه": "Average daily dhikr", "پایبندی خودسازی": "Self-growth consistency", "روزهای ثبت‌شده": "Days recorded", "نمودار هفتگی (برای جزئیات روی هر روز کلیک کنید)": "Weekly chart (tap a day for details)", "ثبت‌شده": "Recorded", "انجام‌نشده": "Not done", "در حال انجام": "In progress", "انجام شد": "Done", "تمرینات و دعاهای روزانه": "Practices and daily prayers", "دوره:": "Period:", "همه": "All", "هفته اول و دوم": "Weeks 1 and 2", "دعاهای هر روز": "Daily prayers", "مطالب آموزشی": "Learning", "همه تمرین‌ها": "All practices", "تمرین اول": "Practice 1", "تمرین دوم": "Practice 2", "تمرین سوم": "Practice 3", "فقط انجام‌نشده‌ها": "Only unfinished", "دو هفته‌ی اول · تمرین‌های ۱۴ روزه": "First two weeks · 14-day practices", "صوت · ۱۴ روزه": "Audio · 14 days", "متن · ۱۴ روزه": "Text · 14 days", "تمرین اول: ختم ذکر یونسیه": "Practice 1: Yunusiyya dhikr", "تمرین دوم: آماده‌سازی کالبد": "Practice 2: Preparing the body", "تمرین سوم: کنترل زبان": "Practice 3: Guarding the tongue", "فایل صوتی راهنما و آداب ختم روزانه ذکر یونسیه.": "Audio guide and etiquette for the daily Yunusiyya dhikr.", "تمرین آماده‌سازی کالبد برای برون‌فکنی و آرام‌سازی.": "Preparing the body for projection and relaxation.", "تمرین خودسازی و مراقبت روزانه از گفتار و سکوت آگاهانه.": "Daily mindfulness of speech and conscious silence.", "مشاهده و ثبت": "View and log", "دعای صبحگاهی و شکرگزاری": "Morning prayer and gratitude", "دعای شکرگزاری نیم‌روزی": "Midday gratitude prayer", "دعای شبانه و تزکیه نفس": "Night prayer and self-purification", "مطالب آموزشی · تصویر": "Learning · image", "هندسه مقدسه": "Sacred geometry", "مطالعه": "Read", "پشتیبانی و ارتباط با مربی": "Support and your mentor", "مربی گروه": "Group mentor", "سلام وقت بخیر. اگر در انجام تمرین‌های هفته اول سوالی دارید همینجا بپرسید.": "Hello. If you have any questions about the first week's practices, ask here.", "پیام خود را بنویسید...": "Write your message...", "ارسال": "Send", "حساب کاربری و تنظیمات": "Account and settings", "عضویت فعال": "Active member", "ظاهر برنامه (حالت روشن / تاریک)": "Appearance (light / dark)", "تغییر آنی تم در تمام بخش‌های پنل": "Switches the theme across the panel", "تغییر تم": "Change theme", "متن": "Text", "عنوان": "Title", "صوت": "Audio", "دعا": "Prayer", "تصویر": "Image", "پخش یا توقف": "Play or pause", "فایل صوتی راهنما": "Audio guide", "آماده‌ی پخش": "Ready to play", "۱۵ ثانیه عقب": "Back 15 seconds", "۱۵ ثانیه جلو": "Forward 15 seconds", "یادداشت کوتاه امروز (اختیاری)...": "Short note for today (optional)...", "ثبت انجام امروز": "Log as done today", "ثبت شده · لغو ثبت": "Logged · undo", "مدت: حدود ۱۰ دقیقه": "About 10 minutes", "مدت: ۱۵ دقیقه": "15 minutes", "در طول روز": "Throughout the day", "صبحگاه": "Morning", "میانه روز": "Midday", "پیش از خواب": "Before sleep", "۵ دقیقه": "5 minutes", "هندسه مقدسه — مطالب آموزشی": "Sacred geometry — learning", "«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ»\n\nدر سکوت بنشینید و همراه با فایل صوتی راهنما ذکر را با حضور قلب تکرار کنید.": "«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ»\n\nSit in silence and repeat the dhikr attentively along with the audio guide.", "بدن را در وضعیت راحت قرار دهید و از نوک انگشتان پا تا سر هر بخش را آگاهانه رها کنید.": "Get comfortable and consciously relax each part of the body from toes to head.", "پیش از هر سخن سه ثانیه مکث کنید: آیا این حرف لازم، صادقانه و مهربانانه است؟": "Pause three seconds before speaking: is it necessary, honest and kind?", "خداوندا سپاسگزارم برای نفسی دوباره و نوری تازه. امروز را با توکل به تو آغاز می‌کنم.": "God, thank you for another breath and new light. I begin today trusting in you.", "پروردگارا در میانه‌ی روز مکث می‌کنم تا بابت داشته‌ها و همراهانم شکرگزار باشم.": "Lord, I pause at midday to be grateful for what and whom I have.", "خداوندا در پایان این روز خود را به تو می‌سپارم. اگر خطایی سر زد ببخش و شبم را آرام بگردان.": "God, at the end of this day I entrust myself to you. Forgive my faults and grant me a calm night.", "هندسه مقدسه به الگوهای هماهنگ در طبیعت می‌پردازد که تمرکز ذهن و آرامش درونی را تقویت می‌کند.": "Sacred geometry explores harmonious patterns in nature that support focus and inner calm.", "رو به قبله بنشینید و نفس عمیق بکشید.": "Sit facing the qibla and breathe deeply.", "فایل صوتی را پخش کرده و همراه آن تکرار نمایید.": "Play the audio and repeat along.", "به پشت دراز بکشید.": "Lie on your back.", "عضلات را به نوبت رها کنید.": "Relax your muscles one by one.", "پیش از پاسخ نفس عمیق بکشید.": "Take a deep breath before replying.", "از قضاوت شتاب‌زده پرهیز کنید.": "Avoid hasty judgement.", "سه نعمت امروز را یادآوری کنید.": "Recall three blessings from today.", "۲ دقیقه مکث و آرامش.": "Pause and relax for 2 minutes.", "اتفاقات امروز را ببخشید و رها کنید.": "Forgive and let go of today's events."};
+const en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%');
+const P=[
+[/^(.+) از (.+) روز$/,(m,a,b)=>`${tr(a)} of ${tr(b)} days`],
+[/^امروز (.+) از (.+) انجام شده$/,(m,a,b)=>`${en(a)} of ${en(b)} done today`],
+[/^مرحله (.+) از (.+)$/,(m,a,b)=>`Step ${en(a)} of ${en(b)}`],
+[/^مورد (.+) از (.+)$/,(m,a,b)=>`Item ${en(a)} of ${en(b)}`],
+[/^روز (.+) از (.+)$/,(m,a,b)=>`Day ${en(a)} of ${en(b)}`],
+[/^ذکر: (.+)$/,(m,a)=>`Dhikr: ${tr(a)}`],
+[/^خودسازی: (.+)$/,(m,a)=>`Self-improvement: ${tr(a)}`],
+[/^تمرینات: (.+)$/,(m,a)=>`Practices: ${tr(a)}`],
+[/^در حال پخش \((.+)\)$/,(m,a)=>`Playing (${a})`],
+[/^([۰-۹]+) از ([۰-۹]+)$/,(m,a,b)=>`${en(a)} of ${en(b)}`],
+[/^(.+?) · (در حال ثبت و تغییر.*|مهلت ثبت.*|ثبت و قفل.*|ثبت و تغییر.*)$/,(m,a,b)=>`${tr(a)} · ${tr(b)}`],
+[/^(.+) \(امروز\)$/,(m,a)=>`${tr(a)} (today)`],
+[/^(شنبه|یک‌شنبه|دوشنبه|سه‌شنبه|چهارشنبه|پنج‌شنبه|جمعه) ([۰-۹]+) (مهر|آبان|آذر|دی)$/,(m,w,d,mo)=>`${D[w]}, ${en(d)} ${D[mo]}`],
+[/^(مهر|آبان|آذر|دی) ([۰-۹]+)$/,(m,mo,y)=>`${D[mo]} ${en(y)}`],
+[/^مسیر روزانه امروز · (.+)$/,(m,a)=>`Today's path · ${tr(a)}`],
+];
+function tr(s){const k=s.trim();if(!k)return s;let r=D[k];if(r===undefined){for(const[re,f]of P){if(re.test(k)){r=k.replace(re,f);break}}}if(r===undefined)r=en(k);return s.replace(k,()=>r)}
+let lang='fa';
+const faText=new WeakMap(),faAttr=new WeakMap();
+const opts={subtree:true,childList:true,characterData:true};
+const obs=new MutationObserver(()=>apply());
+function apply(){
+  obs.disconnect();
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){
+    if(n.parentElement.closest('script,style,.material-symbols-outlined,textarea'))continue;
+    let r=faText.get(n);
+    if(!r||(n.nodeValue!==r.en&&n.nodeValue!==r.fa)){r={fa:n.nodeValue};faText.set(n,r)}
+    r.en=tr(r.fa);const v=lang==='en'?r.en:r.fa;if(n.nodeValue!==v)n.nodeValue=v;
+  }
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
+    let a=faAttr.get(el);if(!a){a={p:el.getAttribute('placeholder'),l:el.getAttribute('aria-label')};faAttr.set(el,a)}
+    for(const[k,name]of[['p','placeholder'],['l','aria-label']])if(a[k]!==null){const v=lang==='en'?tr(a[k]):a[k];if(el.getAttribute(name)!==v)el.setAttribute(name,v)}
+  });
+  obs.observe(document.body,opts);
+}
+const faTitle=document.title;
+const lb=mk('🌐 <span id="x-lang">EN</span>','تغییر زبان',()=>setLang(lang==='fa'?'en':'fa'));
+function setLang(l){lang=l;store.set('x-lang',l);const h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
+  document.getElementById('x-lang').textContent=l==='en'?'فا':'EN';
+  document.querySelectorAll('.material-symbols-outlined').forEach(i=>{if(/arrow_back|chevron/.test(i.textContent))i.classList.toggle('x-flip',l==='en')});
+  document.title=l==='en'?tr(faTitle):faTitle;apply()}
+apply();
+if(store.get('x-lang')==='en')setLang('en');
+})();
+</script>
+<!-- extra:end -->
 </body></html>
