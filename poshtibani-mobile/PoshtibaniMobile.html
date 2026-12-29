@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پشتیبانی — موبایل</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-dark-on-surface truncate">گروه نمونه</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../gozaresh-mobile/GozareshMobile.html" aria-label="گزارش من" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+        </a>
+        <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+        </button>
+        <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full px-4 py-4 pb-24 flex flex-col gap-4">
+      <h1 class="font-headline text-headline-md text-dark-on-surface">پشتیبانی</h1>
+
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-dark-on-surface">دریافت پاسخ در تلگرام</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant">ربات را باز کنید و «اشتراک‌گذاری شماره و آیدی من» را بزنید.</p>
+        <button type="button" class="w-full py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span>باز کردن ربات در تلگرام</span>
+        </button>
+      </section>
+
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-6 flex flex-col items-center text-center gap-2">
+        <span class="material-symbols-outlined text-dark-outline text-headline-lg" aria-hidden="true">forum</span>
+        <p class="font-title text-title-md text-dark-on-surface">هنوز پیامی نیست</p>
+        <p class="font-body text-body-md text-dark-on-surface-variant">هر سؤالی دارید همین‌جا بنویسید.</p>
+      </section>
+
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-dark-on-surface">پیام برای مدیر</h2>
+        <textarea rows="4" placeholder="پیام خود را بنویسید..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline p-3 font-body text-body-md"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" aria-label="پیام صوتی" class="w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            </button>
+            <button type="button" aria-label="پیوست تصویر" class="w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            </button>
+          </div>
+          <button type="button" class="px-5 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span>ارسال</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="ناوبری موبایل" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+        <span class="font-label text-label-sm">ذکر من</span>
+      </a>
+      <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm">خودسازی</span>
+      </a>
+      <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm">تمرینات</span>
+      </a>
+      <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm">پشتیبانی</span>
+      </a>
+      <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm">حساب</span>
+      </a>
+    </nav>
+  </div>
+
+
+<script src="../assets/app.js" data-page="poshtibani" data-view="mobile"></script>
+</body></html>

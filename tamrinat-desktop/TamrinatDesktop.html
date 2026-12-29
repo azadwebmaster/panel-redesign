@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تمرینات — پنل اعضای گروه نمونه</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop RTL Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:self-start bg-dark-surface-container-low border-l border-dark-outline-variant min-h-screen flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-dark-on-surface">گروه نمونه</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پنل تمرین روزانه</span>
+          </div>
+        </div>
+
+        <nav aria-label="منوی اصلی" class="flex flex-col gap-1.5">
+          <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+            <span class="font-label text-label-lg">ذکر من</span>
+          </a>
+          <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">خودسازی</span>
+          </a>
+          <a href="../gozaresh-desktop/GozareshDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg">گزارش من</span>
+          </a>
+          <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">تمرینات</span>
+          </a>
+          <a href="../poshtibani-desktop/PoshtibaniDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">پشتیبانی</span>
+          </a>
+          <a href="../hesab-desktop/HesabDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">حساب</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ک</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-on-surface">کاربر نمونه</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin lg:px-gutter-xl py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-dark-on-surface">پنل اعضای گروه نمونه</span>
+          <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">· کاربر نمونه · نمونه‌ی طراحی</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span class="font-label text-label-sm">English</span>
+          </button>
+          <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+          <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-sm">خروج</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <!-- Daily Spiritual Journey Stepper -->
+        <section aria-label="مسیر روزانه امروز" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">مسیر روزانه امروز · سه‌شنبه ۸ دی</span>
+            <span class="font-label text-label-sm text-dark-primary tabular-nums">مرحله ۳ از ۳</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums">۱</span>
+                <span class="font-label text-label-lg text-dark-on-surface-variant">ذکر روزانه</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۰ از ۱۰۰</span>
+            </a>
+            <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-label text-label-sm tabular-nums">۲</span>
+                <span class="font-label text-label-lg text-dark-on-surface-variant">جدول خودسازی</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۱ از ۲۵</span>
+            </a>
+            <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-secondary-container border border-dark-primary">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm tabular-nums">۳</span>
+                <span class="font-label text-label-lg text-dark-on-surface">تمرین‌های امروز</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">۰ از ۳</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Title & Filter Bar -->
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">menu_book</span>
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">تمرینات و دعاهای روزانه</h1>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">روز ۳ از ۱۴</span>
+          </div>
+
+          <div class="sticky top-15 z-20 bg-dark-surface py-2">
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="فیلتر بر اساس دوره">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant ml-1">دوره:</span>
+                  <button type="button" data-period="all" onclick="setPeriodFilter(&#39;all&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change">همه</button>
+                  <button type="button" data-period="week1" onclick="setPeriodFilter(&#39;week1&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">هفته اول و دوم</button>
+                  <button type="button" data-period="week2" onclick="setPeriodFilter(&#39;week2&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">دو هفته‌ی دوم</button>
+                  <button type="button" data-period="prayers" onclick="setPeriodFilter(&#39;prayers&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">دعاهای هر روز</button>
+                  <button type="button" data-period="edu" onclick="setPeriodFilter(&#39;edu&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">مطالب آموزشی</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="فیلتر بر اساس شماره تمرین">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant ml-1">تمرین:</span>
+                  <button type="button" data-practice="all" onclick="setPracticeFilter(&#39;all&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm transition-colors duration-state-change">همه</button>
+                  <button type="button" data-practice="p1" onclick="setPracticeFilter(&#39;p1&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">تمرین اول</button>
+                  <button type="button" data-practice="p2" onclick="setPracticeFilter(&#39;p2&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">تمرین دوم</button>
+                  <button type="button" data-practice="p3" onclick="setPracticeFilter(&#39;p3&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">تمرین سوم</button>
+                  <button id="undone-filter-btn" type="button" onclick="toggleUndoneFilter()" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-error/50 hover:border-dark-error font-label text-label-sm transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-dark-error shrink-0" aria-hidden="true"></span>
+                    <span>فقط انجام‌نشده‌ها</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: First Two Weeks (14-Day Practices) -->
+        <section id="sec-period1" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-dark-on-surface">دو هفته‌ی اول · تمرین‌های ۱۴ روزه</h2>
+            <span id="tamrin-done-count" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">امروز ۰ از ۳ انجام شده</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <article id="card-p1" class="bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-4 h-full transition-colors duration-state-change">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">headphones</span>
+                    <span>صوت</span>
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">۱۴ روزه</span>
+                </div>
+                <h3 class="font-title text-title-md text-dark-on-surface">تمرین اول: ختم ذکر یونسیه</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">فایل صوتی راهنما و آداب ختم روزانه ذکر یونسیه.</p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                <span id="status-p1" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                <button type="button" onclick="openPracticeModal(&#39;p1&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">مشاهده و ثبت</button>
+              </footer>
+            </article>
+
+            <article id="card-p2" class="bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-4 h-full transition-colors duration-state-change">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">description</span>
+                    <span>متن</span>
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">۱۴ روزه</span>
+                </div>
+                <h3 class="font-title text-title-md text-dark-on-surface">تمرین دوم: آماده‌سازی کالبد</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">تمرین آماده‌سازی کالبد برای برون‌فکنی و آرام‌سازی.</p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                <span id="status-p2" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                <button type="button" onclick="openPracticeModal(&#39;p2&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">مشاهده و ثبت</button>
+              </footer>
+            </article>
+
+            <article id="card-p3" class="bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-4 h-full transition-colors duration-state-change">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">description</span>
+                    <span>متن</span>
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">۱۴ روزه</span>
+                </div>
+                <h3 class="font-title text-title-md text-dark-on-surface">تمرین سوم: کنترل زبان</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">تمرین خودسازی و مراقبت روزانه از گفتار و سکوت آگاهانه.</p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                <span id="status-p3" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                <button type="button" onclick="openPracticeModal(&#39;p3&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">مشاهده و ثبت</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 2: Daily Prayers -->
+        <section id="sec-prayers" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-dark-on-surface">دعاهای هر روز</h2>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">صبح، ظهر و شب</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <button id="card-d1" type="button" onclick="openPracticeModal(&#39;d1&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-3 hover:border-dark-primary transition-colors duration-state-change h-full">
+              <div class="w-full flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-dark-on-surface">دعای صبحگاهی و شکرگزاری</span>
+                <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">wb_twilight</span>
+              </div>
+              <span id="status-d1" class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+            </button>
+            <button id="card-d2" type="button" onclick="openPracticeModal(&#39;d2&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-3 hover:border-dark-primary transition-colors duration-state-change h-full">
+              <div class="w-full flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-dark-on-surface">دعای شکرگزاری نیم‌روزی</span>
+                <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">light_mode</span>
+              </div>
+              <span id="status-d2" class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+            </button>
+            <button id="card-d3" type="button" onclick="openPracticeModal(&#39;d3&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error/40 rounded-lg p-gutter-md flex flex-col justify-between gap-3 hover:border-dark-primary transition-colors duration-state-change h-full">
+              <div class="w-full flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-dark-on-surface">دعای شبانه و تزکیه نفس</span>
+                <span class="material-symbols-outlined text-dark-primary shrink-0" aria-hidden="true">bedtime</span>
+              </div>
+              <span id="status-d3" class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 3: Educational & Locked Second Period -->
+        <div id="sec-bottom-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section id="sec-edu" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-md bg-dark-secondary-container text-dark-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">image</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-dark-primary">مطالب آموزشی · تصویر</span>
+                <h3 class="font-title text-title-md text-dark-on-surface">هندسه مقدسه</h3>
+              </div>
+            </div>
+            <button type="button" onclick="openPracticeModal(&#39;edu1&#39;)" class="px-3 py-1.5 rounded-md bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright font-label text-label-sm transition-colors duration-state-change">مطالعه</button>
+          </section>
+
+          <section id="sec-period2" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex items-center gap-3 opacity-80">
+            <div class="w-11 h-11 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">دو هفته‌ی دوم · هنوز اعلام نشده</span>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-balance">تمرین‌های این دوره بعد از اعلام مدیر اینجا می‌آید.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="ناوبری موبایل" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+    <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+      <span class="font-label text-label-sm">ذکر من</span>
+    </a>
+    <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-sm">خودسازی</span>
+    </a>
+    <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">تمرینات</span>
+    </a>
+    <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+      <span class="font-label text-label-sm">پشتیبانی</span>
+    </a>
+    <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+      <span class="font-label text-label-sm">حساب</span>
+    </a>
+  </nav>
+
+  <!-- Practice View & Log Modal (Scroll-locked backdrop + independently scrollable body) -->
+  <div id="practice-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closePracticeModal()" class="fixed inset-0 z-50 bg-dark-surface-container-lowest/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain">
+    <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-t-xl sm:rounded-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <!-- Sticky Modal Header -->
+      <header class="shrink-0 bg-dark-surface-container px-gutter-md sm:px-gutter-lg py-4 border-b border-dark-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm shrink-0">متن</span>
+          <h2 id="modal-title" class="font-title text-title-md text-dark-on-surface truncate">عنوان تمرین</h2>
+        </div>
+        <button type="button" onclick="closePracticeModal()" aria-label="بستن" class="w-9 h-9 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Scrollable Modal Body -->
+      <div class="flex-1 overflow-y-auto overscroll-contain p-gutter-md sm:p-gutter-lg flex flex-col gap-4">
+        <!-- Audio Player (only for audio practices) -->
+        <div id="modal-audio-box" hidden class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button id="modal-play-btn" type="button" onclick="toggleAudioPlay()" aria-label="پخش یا توقف صوت" class="w-11 h-11 rounded-full bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span id="modal-play-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              </button>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-on-surface">فایل صوتی راهنما</span>
+                <span id="modal-audio-state" class="font-label text-label-sm text-dark-primary">آماده‌ی پخش</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="seekAudio(-15)" aria-label="۱۵ ثانیه به عقب" class="w-8 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay_10</span>
+              </button>
+              <button type="button" onclick="seekAudio(15)" aria-label="۱۵ ثانیه به جلو" class="w-8 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">forward_10</span>
+              </button>
+              <button id="modal-speed-btn" type="button" onclick="cycleAudioSpeed()" class="px-2.5 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface font-mono text-mono-sm tabular-nums">1x</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3" dir="ltr">
+            <span id="modal-audio-elapsed" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0">00:00</span>
+            <div id="modal-audio-track" onclick="scrubAudio(event)" role="slider" aria-label="نوار پیشرفت صوت" aria-valuemin="0" aria-valuemax="275" aria-valuenow="0" tabindex="0" class="flex-1 h-2 rounded-full bg-dark-surface-container-highest cursor-pointer overflow-hidden">
+              <div id="modal-audio-progress" class="h-full bg-dark-primary rounded-full transition-all duration-150" style="width: 0%;"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0">04:35</span>
+          </div>
+        </div>
+
+        <!-- Practice / Prayer Meta & Full Body Text -->
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+          <div id="modal-meta-row" class="flex flex-wrap items-center gap-2 pb-2.5 border-b border-dark-outline-variant">
+            <span id="modal-meta-duration" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm"></span>
+            <span id="modal-meta-period" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm"></span>
+          </div>
+          <p id="modal-body" class="font-body text-body-lg text-dark-on-surface leading-relaxed whitespace-pre-line"></p>
+          <ol id="modal-steps" class="flex flex-col gap-2 pt-2 border-t border-dark-outline-variant list-none"></ol>
+        </div>
+
+        <!-- Optional Note -->
+        <div class="flex flex-col gap-1.5">
+          <label for="modal-note" class="font-label text-label-sm text-dark-on-surface-variant">یادداشت کوتاه امروز (اختیاری)</label>
+          <textarea id="modal-note" rows="2" oninput="saveCurrentNote()" placeholder="اگر حسی یا تجربه‌ای از تمرین امروز داشتید بنویسید..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline p-3 font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
+        </div>
+      </div>
+
+      <!-- Sticky Modal Footer -->
+      <footer class="shrink-0 bg-dark-surface-container px-gutter-md sm:px-gutter-lg py-3.5 border-t border-dark-outline-variant flex items-center justify-between gap-3">
+        <button type="button" onclick="closePracticeModal()" class="px-4 py-2 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">بستن</button>
+        <button id="modal-log-btn" type="button" onclick="togglePracticeComplete()" class="inline-flex items-center gap-2 px-5 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="modal-log-label">ثبت انجام امروز</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const practices = {
+      p1: {
+        title: 'تمرین اول: ختم ذکر یونسیه',
+        badge: 'صوت',
+        hasAudio: true,
+        isMain: true,
+        duration: 'مدت: حدود ۱۰ دقیقه',
+        period: 'دوره ۱۴ روزه · هفته اول و دوم',
+        body: 'در سکوت و آرامش بنشینید، چند نفس عمیق بکشید و با توجه قلبی ذکر شریف یونسیه را همراه با فایل صوتی راهنما تکرار کنید:\n\n«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ»',
+        steps: [
+          'در مکانی آرام رو به قبله بنشینید و ستون فقرات را صاف نگه دارید.',
+          'فایل صوتی راهنما را پخش کنید و با ریتم آرام نفس، ذکر را با حضور قلب تکرار نمایید.',
+          'پس از پایان، چند لحظه در سکوت بمانید و آرامش ایجادشده را در دل نگه دارید.'
+        ]
+      },
+      p2: {
+        title: 'تمرین دوم: آماده‌سازی کالبد',
+        badge: 'متن',
+        hasAudio: false,
+        isMain: true,
+        duration: 'مدت: ۱۵ دقیقه',
+        period: 'دوره ۱۴ روزه · هفته اول و دوم',
+        body: 'این تمرین برای رهاسازی تنش‌های جسمی و آماده‌سازی ذهن پیش از استراحت یا مراقبه طراحی شده است. بدن را در وضعیت راحت و بدون تنش قرار دهید و تنفس را آرام و منظم نگه دارید.',
+        steps: [
+          'به پشت دراز بکشید و دست‌ها را با فاصله‌ی کم کنار بدن رها کنید.',
+          'از نوک انگشتان پا تا سر، هر بخش را به نوبت منقبض کرده و سپس کاملاً رها کنید.',
+          'با دم آرام، سنگینی بدن را حس کنید و با بازدم اجازه دهید ذهن از دغدغه‌های روزمره فاصله بگیرد.'
+        ]
+      },
+      p3: {
+        title: 'تمرین سوم: کنترل زبان',
+        badge: 'متن',
+        hasAudio: false,
+        isMain: true,
+        duration: 'در طول روز',
+        period: 'دوره ۱۴ روزه · هفته اول و دوم',
+        body: 'مراقبت از گفتار یکی از پایه‌های اصلی خودسازی و حفظ انرژی درونی است. امروز پیش از هر سخن، سه ثانیه مکث کنید و از خود بپرسید: آیا این حرف لازم، صادقانه و مهربانانه است؟',
+        steps: [
+          'هنگام شنیدن خبر یا انتقاد، پیش از واکنش سریع یک نفس عمیق بکشید.',
+          'از غیبت، قضاوت شتاب‌زده و شوخی‌های آزاردهنده آگاهانه پرهیز کنید.',
+          'در پایان شب، لحظه‌هایی که با سکوت آگاهانه آرامش را حفظ کردید مرور و ثبت کنید.'
+        ]
+      },
+      d1: {
+        title: 'دعای صبحگاهی و شکرگزاری',
+        badge: 'دعا',
+        hasAudio: false,
+        isMain: false,
+        duration: 'زمان: پس از بیداری',
+        period: 'دعاهای هر روز',
+        body: '«بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ»\n\nخداوندا، سپاسگزارم برای نفسی دوباره، نوری تازه و فرصتی برای مهربانی و رشد. امروز را با نیت پاک، آرامش دل و توکل به تو آغاز می‌کنم.',
+        steps: [
+          'پیش از بررسی پیام‌ها و اخبار روزمره، این دعا را با حضور قلب بخوانید.',
+          'سه نعمت کوچک یا بزرگ امروز را در دل یادآوری و شکرگزاری کنید.'
+        ]
+      },
+      d2: {
+        title: 'دعای شکرگزاری نیم‌روزی',
+        badge: 'دعا',
+        hasAudio: false,
+        isMain: false,
+        duration: 'زمان: میانه روز',
+        period: 'دعاهای هر روز',
+        body: '«الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ عَلَى كُلِّ نِعْمَةٍ»\n\nپروردگارا، در میانه‌ی روز مکث می‌کنم تا بابت داشته‌ها، همراهان و توفیق تلاش‌هایم شکرگزار باشم. دلم را از شتاب و نگرانی پاک گردان و برکت و آرامش را در ادامه‌ی روز جاری کن.',
+        steps: [
+          'در میانه کارهای روزانه ۲ دقیقه مکث کنید و چند نفس عمیق بکشید.',
+          'نیت خود را برای نیمه دوم روز تازه کنید و با آرامش ادامه دهید.'
+        ]
+      },
+      d3: {
+        title: 'دعای شبانه و تزکیه نفس',
+        badge: 'دعا',
+        hasAudio: false,
+        isMain: false,
+        duration: 'زمان: پیش از خواب',
+        period: 'دعاهای هر روز',
+        body: '«أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ — بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي»\n\nخداوندا، در پایان این روز خود را به تو می‌سپارم. اگر خطایی از من سر زد ببخش و اگر خیری بود بپذیر. دل مرا از کینه و رنجش خالی کن و شبم را سرشار از آرامش و آگاهی بگردان.',
+        steps: [
+          'پیش از خواب، تمام افراد و اتفاقات امروز را در دل ببخشید و رها کنید.',
+          'اگر نکته یا تجربه‌ای از امروز دارید در بخش یادداشت ثبت نمایید.'
+        ]
+      },
+      edu1: {
+        title: 'هندسه مقدسه — مطالب آموزشی',
+        badge: 'تصویر',
+        hasAudio: false,
+        isMain: false,
+        duration: 'مطالعه: ۵ دقیقه',
+        period: 'مطالب آموزشی',
+        body: 'هندسه مقدسه به الگوهای هماهنگ، تناسب‌های طلایی و نظم پنهان در طبیعت و آفرینش می‌پردازد که تمرکز ذهن و ادراک نظم درونی را تقویت می‌کند.\n\nنگاه کردن آرام به الگوهای متقارن همراه با تنفس منظم، ذهن پراکنده را به مرکزیت و سکون بازمی‌گرداند.',
+        steps: [
+          'روزانه ۵ دقیقه در محیطی کم‌نور به الگوهای هندسی متقارن نگاه کنید.',
+          'بدون تحلیل ذهنی، تنها هماهنگی و تقارن مرکز تصویر را دنبال کنید.'
+        ]
+      }
+    };
+
+    const completed = {};
+    const notes = {};
+    let activeKey = null;
+    let isPlaying = false;
+    let audioSeconds = 0;
+    const audioDuration = 275;
+    let audioTimer = null;
+    let audioSpeed = 1;
+    const persianDigits = ['۰', '۱', '۲', '۳'];
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function renderAudioUI() {
+      const pct = Math.min(100, (audioSeconds / audioDuration) * 100);
+      document.getElementById('modal-audio-elapsed').textContent = formatTime(audioSeconds);
+      document.getElementById('modal-audio-progress').style.width = pct + '%';
+      document.getElementById('modal-audio-track').setAttribute('aria-valuenow', String(audioSeconds));
+      document.getElementById('modal-play-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('modal-audio-state').textContent = isPlaying ? 'در حال پخش (' + audioSpeed + 'x)' : (audioSeconds > 0 ? 'متوقف شد' : 'آماده‌ی پخش');
+    }
+
+    function stopAudioTimer() {
+      if (audioTimer) {
+        clearInterval(audioTimer);
+        audioTimer = null;
+      }
+    }
+
+    function openPracticeModal(key) {
+      activeKey = key;
+      const item = practices[key];
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-badge').textContent = item.badge;
+      document.getElementById('modal-meta-duration').textContent = item.duration;
+      document.getElementById('modal-meta-period').textContent = item.period;
+      document.getElementById('modal-body').textContent = item.body;
+      const stepsEl = document.getElementById('modal-steps');
+      stepsEl.innerHTML = '';
+      (item.steps || []).forEach((step, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5 font-body text-body-md text-dark-on-surface-variant';
+        const num = document.createElement('span');
+        num.className = 'w-5 h-5 rounded-full bg-dark-secondary-container text-dark-primary flex items-center justify-center font-label text-label-sm shrink-0 mt-0.5 tabular-nums';
+        num.textContent = persianDigits[idx + 1] || String(idx + 1);
+        const txt = document.createElement('span');
+        txt.textContent = step;
+        li.appendChild(num);
+        li.appendChild(txt);
+        stepsEl.appendChild(li);
+      });
+      document.getElementById('modal-note').value = notes[key] || '';
+      document.getElementById('modal-audio-box').hidden = !item.hasAudio;
+      stopAudioTimer();
+      isPlaying = false;
+      audioSeconds = 0;
+      audioSpeed = 1;
+      document.getElementById('modal-speed-btn').textContent = '1x';
+      renderAudioUI();
+      updateModalButton();
+      document.getElementById('practice-modal').hidden = false;
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function saveCurrentNote() {
+      if (activeKey) {
+        notes[activeKey] = document.getElementById('modal-note').value;
+      }
+    }
+
+    function closePracticeModal() {
+      document.getElementById('practice-modal').hidden = true;
+      document.body.classList.remove('overflow-hidden');
+      isPlaying = false;
+      stopAudioTimer();
+    }
+
+    function toggleAudioPlay() {
+      isPlaying = !isPlaying;
+      stopAudioTimer();
+      if (isPlaying) {
+        audioTimer = setInterval(() => {
+          audioSeconds = Math.min(audioDuration, audioSeconds + 1);
+          if (audioSeconds >= audioDuration) {
+            isPlaying = false;
+            stopAudioTimer();
+          }
+          renderAudioUI();
+        }, Math.round(1000 / audioSpeed));
+      }
+      renderAudioUI();
+    }
+
+    function seekAudio(delta) {
+      audioSeconds = Math.max(0, Math.min(audioDuration, audioSeconds + delta));
+      renderAudioUI();
+    }
+
+    function scrubAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioSeconds = Math.round(ratio * audioDuration);
+      renderAudioUI();
+    }
+
+    function cycleAudioSpeed() {
+      const speeds = [1, 1.25, 1.5];
+      audioSpeed = speeds[(speeds.indexOf(audioSpeed) + 1) % speeds.length];
+      document.getElementById('modal-speed-btn').textContent = audioSpeed + 'x';
+      if (isPlaying) {
+        toggleAudioPlay();
+        toggleAudioPlay();
+      } else {
+        renderAudioUI();
+      }
+    }
+
+    function updateModalButton() {
+      const done = !!completed[activeKey];
+      const btn = document.getElementById('modal-log-btn');
+      const label = document.getElementById('modal-log-label');
+      if (done) {
+        btn.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-md bg-success-container text-on-success-container font-label text-label-lg transition-colors duration-state-change';
+        label.textContent = 'ثبت شده · لغو ثبت';
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-5 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change';
+        label.textContent = 'ثبت انجام امروز';
+      }
+    }
+
+    function togglePracticeComplete() {
+      if (!activeKey) return;
+      completed[activeKey] = !completed[activeKey];
+      const statusEl = document.getElementById('status-' + activeKey);
+      if (statusEl) {
+        const isMain = practices[activeKey].isMain;
+        const basePos = isMain ? 'inline-flex items-center px-2.5 py-0.5 rounded-full ' : 'inline-flex items-center self-start px-2.5 py-0.5 rounded-full ';
+        if (completed[activeKey]) {
+          statusEl.textContent = 'انجام شد';
+          statusEl.className = basePos + 'bg-success-container text-on-success-container font-label text-label-sm';
+        } else {
+          statusEl.textContent = 'انجام‌نشده';
+          statusEl.className = basePos + 'bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+        }
+      }
+      const cardEl = document.getElementById('card-' + activeKey);
+      if (cardEl) {
+        if (completed[activeKey]) {
+          cardEl.classList.remove('border-dark-error/40');
+          cardEl.classList.add('border-success');
+        } else {
+          cardEl.classList.remove('border-success');
+          cardEl.classList.add('border-dark-error/40');
+        }
+      }
+      const mainDone = ['p1', 'p2', 'p3'].filter(k => completed[k]).length;
+      const doneText = persianDigits[mainDone] || mainDone;
+      document.getElementById('tamrin-done-count').textContent = 'امروز ' + doneText + ' از ۳ انجام شده';
+      updateModalButton();
+      applyTamrinatFilters();
+    }
+
+    let selectedPeriod = 'all';
+    let selectedPractice = 'all';
+    let onlyUndone = false;
+
+    function toggleUndoneFilter() {
+      onlyUndone = !onlyUndone;
+      applyTamrinatFilters();
+    }
+
+    function setPeriodFilter(period) {
+      selectedPeriod = period;
+      if (period !== 'all' && period !== 'week1') {
+        selectedPractice = 'all';
+      }
+      applyTamrinatFilters();
+    }
+
+    function setPracticeFilter(practice) {
+      selectedPractice = practice;
+      if (practice !== 'all') {
+        selectedPeriod = 'week1';
+      }
+      applyTamrinatFilters();
+    }
+
+    function applyTamrinatFilters() {
+      document.querySelectorAll('.period-chip').forEach(btn => {
+        const active = btn.dataset.period === selectedPeriod;
+        btn.className = active
+          ? 'period-chip px-3 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change'
+          : 'period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.querySelectorAll('.practice-chip').forEach(btn => {
+        const active = btn.dataset.practice === selectedPractice;
+        btn.className = active
+          ? 'practice-chip px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change';
+      });
+
+      const undoneBtn = document.getElementById('undone-filter-btn');
+      if (undoneBtn) {
+        undoneBtn.setAttribute('aria-pressed', String(onlyUndone));
+        undoneBtn.className = onlyUndone
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-error-container text-dark-on-error-container border border-dark-error font-label text-label-sm transition-colors duration-state-change'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-error/50 hover:border-dark-error font-label text-label-sm transition-colors duration-state-change';
+      }
+
+      let visibleP1 = 0;
+      ['p1', 'p2', 'p3'].forEach(key => {
+        const card = document.getElementById('card-' + key);
+        if (card) {
+          const hideByPractice = selectedPractice !== 'all' && selectedPractice !== key;
+          const hideByUndone = onlyUndone && !!completed[key];
+          card.hidden = hideByPractice || hideByUndone;
+          if (!card.hidden) visibleP1++;
+        }
+      });
+
+      let visiblePrayers = 0;
+      ['d1', 'd2', 'd3'].forEach(key => {
+        const card = document.getElementById('card-' + key);
+        if (card) {
+          card.hidden = onlyUndone && !!completed[key];
+          if (!card.hidden) visiblePrayers++;
+        }
+      });
+
+      const showP1 = (selectedPeriod === 'all' || selectedPeriod === 'week1') && (!onlyUndone || visibleP1 > 0);
+      const showPrayers = (selectedPeriod === 'all' || selectedPeriod === 'prayers') && (!onlyUndone || visiblePrayers > 0);
+      const showEdu = (selectedPeriod === 'all' || selectedPeriod === 'edu') && !onlyUndone;
+      const showP2 = (selectedPeriod === 'all' || selectedPeriod === 'week2') && !onlyUndone;
+
+      document.getElementById('sec-period1').hidden = !showP1;
+      document.getElementById('sec-prayers').hidden = !showPrayers;
+      document.getElementById('sec-edu').hidden = !showEdu;
+      document.getElementById('sec-period2').hidden = !showP2;
+      document.getElementById('sec-bottom-grid').hidden = !showEdu && !showP2;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('practice-modal').hidden) {
+        closePracticeModal();
+      }
+    });
+  </script>
+
+
+<script src="../assets/app.js" data-page="tamrinat" data-view="desktop"></script>
+</body></html>

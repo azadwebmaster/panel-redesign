@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش من — موبایل</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-dark-on-surface truncate">گزارش من</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../hesab-mobile/HesabMobile.html" aria-label="حساب من" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        </a>
+        <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full px-4 py-4 pb-24 flex flex-col gap-4">
+      <!-- Sticky Filter Pills -->
+      <div class="sticky top-15 z-20 bg-dark-surface py-2 border-b border-dark-outline-variant flex items-center gap-2">
+        <button type="button" class="px-3 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">۷ روز اخیر</button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">۱۴ روز اول</button>
+        <button type="button" class="px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">کل دوره</button>
+      </div>
+
+      <!-- KPI Grid -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">رکورد استمرار</span>
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">۴ روز</span>
+          <span class="font-label text-label-sm text-success">رکورد: ۴</span>
+        </article>
+        <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">میانگین خودسازی</span>
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">۸۴٪</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">۲۱ از ۲۵</span>
+        </article>
+        <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">ذکر هفته</span>
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">۷۰۰</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">هدف: ۱۰۰</span>
+        </article>
+        <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">تمرین‌ها</span>
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">۹ از ۲۱</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant">روز ۳ از ۱۴</span>
+        </article>
+      </section>
+
+      <!-- Weekly Chart -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md text-dark-on-surface">روند هفته اخیر</h2>
+          <span class="font-label text-label-sm text-dark-error inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-dark-error" aria-hidden="true"></span>انجام‌نشده</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 items-end h-32 pt-2 border-b border-dark-outline-variant pb-2">
+          <button type="button" data-day="wed" onclick="selectMobileChartDay(&#39;wed&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-primary-container rounded-t-sm" style="height: 60%;"></div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">چ</span>
+          </button>
+          <button type="button" data-day="thu" onclick="selectMobileChartDay(&#39;thu&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-primary-container rounded-t-sm" style="height: 75%;"></div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پ</span>
+          </button>
+          <button type="button" data-day="fri" onclick="selectMobileChartDay(&#39;fri&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-error rounded-t-sm" style="height: 20%;"></div>
+            <span class="font-label text-label-sm text-dark-error">ج</span>
+          </button>
+          <button type="button" data-day="sat" onclick="selectMobileChartDay(&#39;sat&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-primary-container rounded-t-sm" style="height: 85%;"></div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">ش</span>
+          </button>
+          <button type="button" data-day="sun" onclick="selectMobileChartDay(&#39;sun&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-primary-container rounded-t-sm" style="height: 92%;"></div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">ی</span>
+          </button>
+          <button type="button" data-day="mon" onclick="selectMobileChartDay(&#39;mon&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5">
+            <div class="w-full bg-dark-primary-container rounded-t-sm" style="height: 88%;"></div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">د</span>
+          </button>
+          <button type="button" data-day="tue" onclick="selectMobileChartDay(&#39;tue&#39;)" class="m-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5 bg-dark-surface-container ring-1 ring-dark-primary">
+            <div class="w-full bg-success rounded-t-sm" style="height: 40%;"></div>
+            <span class="font-label text-label-sm text-dark-primary">س</span>
+          </button>
+        </div>
+
+        <!-- Selected Day Summary -->
+        <div id="m-chart-day-detail" class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="m-detail-day-title" class="font-label text-label-lg text-dark-on-surface">امروز · سه‌شنبه ۸ دی</span>
+            <span id="m-detail-day-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">در حال انجام</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 font-label text-label-sm text-dark-on-surface-variant tabular-nums">
+            <span id="m-detail-zekr">ذکر: ۰ از ۱۰۰</span>
+            <span id="m-detail-khodsazi">خودسازی: ۱ از ۲۵</span>
+            <span id="m-detail-tamrin">تمرینات: ۰ از ۳</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-dark-on-surface">نقاط قوت هفته</h2>
+        <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+          <span class="font-label text-label-lg text-dark-on-surface">نماز</span>
+          <span class="font-label text-label-sm text-success tabular-nums">۷ از ۷</span>
+        </div>
+        <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+          <span class="font-label text-label-lg text-dark-on-surface">مهربانی</span>
+          <span class="font-label text-label-sm text-success tabular-nums">۶ از ۷</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Mobile Bottom Navigation -->
+    <nav aria-label="ناوبری موبایل" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+        <span class="font-label text-label-sm">ذکر من</span>
+      </a>
+      <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm">خودسازی</span>
+      </a>
+      <a href="../gozaresh-mobile/GozareshMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+        <span class="font-label text-label-sm">گزارش</span>
+      </a>
+      <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm">تمرینات</span>
+      </a>
+      <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm">پشتیبانی</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const mChartDays = {
+      wed: { title: 'چهارشنبه ۲ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۱۸ از ۲۵', tamrin: 'تمرینات: ۲ از ۳' },
+      thu: { title: 'پنج‌شنبه ۳ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۰ از ۲۵', tamrin: 'تمرینات: ۲ از ۳' },
+      fri: { title: 'جمعه ۴ دی', status: 'انجام‌نشده', badgeClass: 'bg-dark-error-container text-dark-on-error-container', zekr: 'ذکر: ۰ از ۱۰۰', khodsazi: 'خودسازی: ۰ از ۲۵', tamrin: 'تمرینات: ۰ از ۳' },
+      sat: { title: 'شنبه ۵ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۲ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      sun: { title: 'یکشنبه ۶ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۴ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      mon: { title: 'دوشنبه ۷ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۳ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      tue: { title: 'امروز · سه‌شنبه ۸ دی', status: 'در حال انجام', badgeClass: 'bg-dark-secondary-container text-dark-primary', zekr: 'ذکر: ۰ از ۱۰۰', khodsazi: 'خودسازی: ۱ از ۲۵', tamrin: 'تمرینات: ۰ از ۳' }
+    };
+
+    function selectMobileChartDay(dayKey) {
+      const data = mChartDays[dayKey];
+      if (!data) return;
+      document.querySelectorAll('.m-chart-day-btn').forEach(btn => {
+        const active = btn.dataset.day === dayKey;
+        btn.className = active
+          ? 'm-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5 bg-dark-surface-container ring-1 ring-dark-primary'
+          : 'm-chart-day-btn flex flex-col items-center gap-1 h-full justify-end rounded-sm p-0.5';
+      });
+      document.getElementById('m-detail-day-title').textContent = data.title;
+      const badge = document.getElementById('m-detail-day-badge');
+      badge.textContent = data.status;
+      badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm ' + data.badgeClass;
+      document.getElementById('m-detail-zekr').textContent = data.zekr;
+      document.getElementById('m-detail-khodsazi').textContent = data.khodsazi;
+      document.getElementById('m-detail-tamrin').textContent = data.tamrin;
+    }
+  </script>
+
+
+<script src="../assets/app.js" data-page="gozaresh" data-view="mobile"></script>
+</body></html>

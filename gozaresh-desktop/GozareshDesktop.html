@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش من — پنل اعضای گروه نمونه</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Sticky Desktop RTL Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:self-start bg-dark-surface-container-low border-l border-dark-outline-variant min-h-screen flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-dark-on-surface">گروه نمونه</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پنل تمرین روزانه</span>
+          </div>
+        </div>
+
+        <nav aria-label="منوی اصلی" class="flex flex-col gap-1.5">
+          <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+            <span class="font-label text-label-lg">ذکر من</span>
+          </a>
+          <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">خودسازی</span>
+          </a>
+          <a href="../gozaresh-desktop/GozareshDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg">گزارش من</span>
+          </a>
+          <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">تمرینات</span>
+          </a>
+          <a href="../poshtibani-desktop/PoshtibaniDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">پشتیبانی</span>
+          </a>
+          <a href="../hesab-desktop/HesabDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">حساب</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ک</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-on-surface">کاربر نمونه</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin lg:px-gutter-xl py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-dark-on-surface">پنل اعضای گروه نمونه</span>
+          <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">· کاربر نمونه · نمونه‌ی طراحی</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span class="font-label text-label-sm">English</span>
+          </button>
+          <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+          <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-sm">خروج</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <!-- Sticky Report Filter Header -->
+        <div class="sticky top-15 z-20 bg-dark-surface py-3 border-b border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">insights</span>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface">گزارش پیشرفت من</h1>
+          </div>
+          <div class="inline-flex items-center bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-1 gap-1">
+            <button type="button" class="px-3.5 py-1.5 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">۷ روز اخیر</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">۱۴ روز اول</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">کل دوره</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <section aria-label="خلاصه عملکرد" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">رکورد استمرار</span>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-warning" aria-hidden="true">local_fire_department</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">۴ روز</span>
+            </div>
+            <span class="font-label text-label-sm text-success">بیشترین رکورد: ۴ روز</span>
+          </article>
+
+          <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">میانگین خودسازی</span>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">۸۴٪</span>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">۲۱ از ۲۵ مورد روزانه</span>
+          </article>
+
+          <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">مجموع ذکر هفته</span>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">adjust</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">۷۰۰</span>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">هدف روزانه: ۱۰۰</span>
+          </article>
+
+          <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">تمرین‌های تکمیل‌شده</span>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">menu_book</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">۹ از ۲۱</span>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">روز ۳ از ۱۴</span>
+          </article>
+        </section>
+
+        <!-- Weekly Consistency Chart -->
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-dark-on-surface">روند ثبت روزانه در هفته اخیر</h2>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-3 font-label text-label-sm text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-dark-primary-container" aria-hidden="true"></span>ثبت‌شده</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-success" aria-hidden="true"></span>امروز</span>
+                <span class="inline-flex items-center gap-1.5 text-dark-error"><span class="w-2.5 h-2.5 rounded-sm bg-dark-error" aria-hidden="true"></span>انجام‌نشده</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">۲ تا ۸ دی</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-2 items-end h-44 pt-4 border-b border-dark-outline-variant pb-3">
+            <button type="button" data-day="wed" onclick="selectChartDay(&#39;wed&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-primary-container rounded-t-sm" style="height: 60%;"></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">چهارشنبه</span>
+            </button>
+            <button type="button" data-day="thu" onclick="selectChartDay(&#39;thu&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-primary-container rounded-t-sm" style="height: 75%;"></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">پنج‌شنبه</span>
+            </button>
+            <button type="button" data-day="fri" onclick="selectChartDay(&#39;fri&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-error rounded-t-sm" style="height: 20%;"></div>
+              <span class="font-label text-label-sm text-dark-error">جمعه</span>
+            </button>
+            <button type="button" data-day="sat" onclick="selectChartDay(&#39;sat&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-primary-container rounded-t-sm" style="height: 85%;"></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">شنبه</span>
+            </button>
+            <button type="button" data-day="sun" onclick="selectChartDay(&#39;sun&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-primary-container rounded-t-sm" style="height: 92%;"></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">یکشنبه</span>
+            </button>
+            <button type="button" data-day="mon" onclick="selectChartDay(&#39;mon&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-dark-primary-container rounded-t-sm" style="height: 88%;"></div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">دوشنبه</span>
+            </button>
+            <button type="button" data-day="tue" onclick="selectChartDay(&#39;tue&#39;)" class="chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 bg-dark-surface-container ring-1 ring-dark-primary transition-colors duration-state-change">
+              <div class="w-full max-w-[40px] bg-success rounded-t-sm" style="height: 40%;"></div>
+              <span class="font-label text-label-sm text-dark-primary">امروز</span>
+            </button>
+          </div>
+
+          <!-- Selected Day Summary -->
+          <div id="chart-day-detail" class="bg-dark-surface-container rounded-md p-3.5 border border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="detail-day-title" class="font-title text-title-md text-dark-on-surface">امروز · سه‌شنبه ۸ دی</span>
+              <span id="detail-day-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">در حال انجام</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 font-label text-label-sm text-dark-on-surface-variant tabular-nums">
+              <span id="detail-zekr">ذکر: ۰ از ۱۰۰</span>
+              <span id="detail-khodsazi">خودسازی: ۱ از ۲۵</span>
+              <span id="detail-tamrin">تمرینات: ۰ از ۳</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trait Reflection Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-dark-on-surface">نقاط قوت این هفته</h2>
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">نماز</span>
+                <span class="font-label text-label-sm text-success tabular-nums">۷ از ۷ روز</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">مهربانی</span>
+                <span class="font-label text-label-sm text-success tabular-nums">۶ از ۷ روز</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">صبر</span>
+                <span class="font-label text-label-sm text-success tabular-nums">۵ از ۷ روز</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-dark-on-surface">مواردی که مراقبت بیشتری می‌خواهند</h2>
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">خشم بی‌جا</span>
+                <span class="font-label text-label-sm text-warning tabular-nums">۲ بار پیش آمد</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">غیبت</span>
+                <span class="font-label text-label-sm text-warning tabular-nums">۱ بار پیش آمد</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container">
+                <span class="font-label text-label-lg text-dark-on-surface">سوءظن</span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۰ بار پیش آمد</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const chartDays = {
+      wed: { title: 'چهارشنبه ۲ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۱۸ از ۲۵', tamrin: 'تمرینات: ۲ از ۳' },
+      thu: { title: 'پنج‌شنبه ۳ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۰ از ۲۵', tamrin: 'تمرینات: ۲ از ۳' },
+      fri: { title: 'جمعه ۴ دی', status: 'انجام‌نشده', badgeClass: 'bg-dark-error-container text-dark-on-error-container', zekr: 'ذکر: ۰ از ۱۰۰', khodsazi: 'خودسازی: ۰ از ۲۵', tamrin: 'تمرینات: ۰ از ۳' },
+      sat: { title: 'شنبه ۵ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۲ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      sun: { title: 'یکشنبه ۶ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۴ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      mon: { title: 'دوشنبه ۷ دی', status: 'ثبت‌شده', badgeClass: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khodsazi: 'خودسازی: ۲۳ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      tue: { title: 'امروز · سه‌شنبه ۸ دی', status: 'در حال انجام', badgeClass: 'bg-dark-secondary-container text-dark-primary', zekr: 'ذکر: ۰ از ۱۰۰', khodsazi: 'خودسازی: ۱ از ۲۵', tamrin: 'تمرینات: ۰ از ۳' }
+    };
+
+    function selectChartDay(dayKey) {
+      const data = chartDays[dayKey];
+      if (!data) return;
+      document.querySelectorAll('.chart-day-btn').forEach(btn => {
+        const active = btn.dataset.day === dayKey;
+        btn.className = active
+          ? 'chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 bg-dark-surface-container ring-1 ring-dark-primary transition-colors duration-state-change'
+          : 'chart-day-btn flex flex-col items-center gap-2 h-full justify-end rounded-md p-1 hover:bg-dark-surface-container transition-colors duration-state-change';
+      });
+      document.getElementById('detail-day-title').textContent = data.title;
+      const badge = document.getElementById('detail-day-badge');
+      badge.textContent = data.status;
+      badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ' + data.badgeClass;
+      document.getElementById('detail-zekr').textContent = data.zekr;
+      document.getElementById('detail-khodsazi').textContent = data.khodsazi;
+      document.getElementById('detail-tamrin').textContent = data.tamrin;
+    }
+  </script>
+
+
+<script src="../assets/app.js" data-page="gozaresh" data-view="desktop"></script>
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ذکر من — پنل اعضای گروه نمونه</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop RTL Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:self-start bg-dark-surface-container-low border-l border-dark-outline-variant min-h-screen flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-dark-on-surface">گروه نمونه</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پنل تمرین روزانه</span>
+          </div>
+        </div>
+
+        <nav aria-label="منوی اصلی" class="flex flex-col gap-1.5">
+          <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+            <span class="font-label text-label-lg">ذکر من</span>
+          </a>
+          <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">خودسازی</span>
+          </a>
+          <a href="../gozaresh-desktop/GozareshDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg">گزارش من</span>
+          </a>
+          <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">تمرینات</span>
+          </a>
+          <a href="../poshtibani-desktop/PoshtibaniDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">پشتیبانی</span>
+          </a>
+          <a href="../hesab-desktop/HesabDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">حساب</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ک</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-on-surface">کاربر نمونه</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin lg:px-gutter-xl py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-dark-on-surface">پنل اعضای گروه نمونه</span>
+          <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">· کاربر نمونه · نمونه‌ی طراحی</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span class="font-label text-label-sm">English</span>
+          </button>
+          <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+          <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-sm">خروج</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <!-- Announcement Banner -->
+        <div id="announcement-banner" class="bg-warning-container text-on-warning-container rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 border border-dark-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">campaign</span>
+            <p class="font-body text-body-md text-on-warning-container">شروع تمرینات از امروز می‌باشد، فعلاً نیاز به گفتن ذکر داخل سامانه نیست.</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;announcement-banner&#39;).hidden = true" aria-label="بستن اعلان" class="p-1 rounded-sm hover:bg-dark-surface-container text-on-warning-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Daily Spiritual Journey Stepper -->
+        <section aria-label="مسیر روزانه امروز" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">مسیر روزانه امروز · سه‌شنبه ۸ دی</span>
+            <span class="font-label text-label-sm text-dark-primary tabular-nums">مرحله ۱ از ۳</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-secondary-container border border-dark-primary">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm tabular-nums">۱</span>
+                <span class="font-label text-label-lg text-dark-on-surface">ذکر روزانه</span>
+              </div>
+              <span id="stepper-zekr-count" class="font-label text-label-sm text-dark-primary tabular-nums">۰ از ۱۰۰</span>
+            </a>
+            <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums">۲</span>
+                <span class="font-label text-label-lg text-dark-on-surface-variant">جدول خودسازی</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۱ از ۲۵</span>
+            </a>
+            <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums">۳</span>
+                <span class="font-label text-label-lg text-dark-on-surface-variant">تمرین‌های امروز</span>
+              </div>
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۰ از ۳</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Main Zekr Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Primary Counter & Hero Zekr (7 cols) -->
+          <section class="lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col items-center gap-6">
+            <div class="w-full flex items-center justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-primary">ذکر اختصاصی شما</span>
+                <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface">سبحان الله</h1>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant bg-dark-surface-container px-3 py-1 rounded-full border border-dark-outline-variant">2026-12-29</span>
+            </div>
+
+            <!-- Interactive Progress Ring -->
+            <div class="flex flex-col items-center gap-3 py-2">
+              <div class="flex items-center gap-2 text-dark-on-surface-variant">
+                <span id="zekr-status-text" class="font-title text-title-md tabular-nums text-dark-on-surface">۰ از ۱۰۰ · ۱۰۰ تا مانده</span>
+              </div>
+
+              <button id="tasbih-ring-btn" type="button" onclick="incrementZekr(1)" aria-label="شمردن ذکر" class="relative w-52 h-52 rounded-full bg-dark-surface-container flex flex-col items-center justify-center gap-2 border-4 border-dark-primary-container hover:bg-dark-surface-container-high active:scale-95 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                <span id="zekr-big-number" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface tabular-nums">۰</span>
+                <span class="font-label text-label-sm text-dark-primary">برای شمردن، روی دایره بزنید</span>
+              </button>
+
+              <!-- Progress bar -->
+              <div class="w-full max-w-sm bg-dark-surface-container-highest h-2 rounded-full overflow-hidden">
+                <div id="zekr-progress-bar" class="bg-dark-primary-container h-2 rounded-full transition-all duration-surface-enter" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="w-full flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-dark-outline-variant">
+              <button type="button" onclick="incrementZekr(1)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span class="font-label text-label-lg">یکی اضافه کن</span>
+              </button>
+
+              <button id="lock-counter-btn" type="button" onclick="toggleLockCounter()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_clock</span>
+                <span id="lock-counter-label" class="font-label text-label-lg">بستن شمارنده برای امروز</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Target & Manual Entry (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Target Count Card -->
+            <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">track_changes</span>
+                  <h2 class="font-title text-title-md text-dark-on-surface">تعداد هدف</h2>
+                </div>
+                <span id="target-badge" class="font-label text-label-sm text-dark-primary bg-dark-secondary-container px-3 py-1 rounded-full tabular-nums">هدف: ۱۰۰</span>
+              </header>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setTarget(33)" class="target-chip px-3 py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high font-label text-label-lg tabular-nums">۳۳</button>
+                <button type="button" onclick="setTarget(100)" class="target-chip px-3 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container border border-dark-primary-container font-label text-label-lg tabular-nums">۱۰۰</button>
+                <button type="button" onclick="setTarget(401)" class="target-chip px-3 py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high font-label text-label-lg tabular-nums">۴۰۱</button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input id="custom-target-input" type="number" inputmode="numeric" placeholder="عدد دلخواه" class="flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline px-4 py-2 font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                <button type="button" onclick="applyCustomTarget()" class="px-4 py-2 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright font-label text-label-lg">
+                  <span>ثبت</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- External Tasbih Entry Card -->
+            <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-4">
+              <header class="flex flex-col gap-1">
+                <h2 class="font-title text-title-md text-dark-on-surface">ذکر را با ذکرشمار خودتان گفته‌اید؟</h2>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-balance">تعداد گفته‌شده را وارد کنید تا به شمارش امروز اضافه شود.</p>
+              </header>
+
+              <div class="flex items-center gap-2">
+                <input id="manual-add-input" type="number" inputmode="numeric" placeholder="مثلاً ۱۰۰" class="flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline px-4 py-2 font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                <button type="button" onclick="addManualZekr()" class="px-4 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span>افزودن به شمارش</span>
+                </button>
+              </div>
+
+              <p class="font-label text-label-sm text-dark-on-surface-variant">شمارش هر روز از صفر شروع می‌شود. با «بستن»، لمس ناخواسته چیزی نمی‌شمارد.</p>
+            </article>
+
+            <!-- Next Step Journey CTA -->
+            <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center justify-between gap-3 p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-dark-primary">مرحله‌ی بعد در مسیر امروز</span>
+                <span class="font-title text-title-md text-dark-on-surface">رفتن به جدول خودسازی</span>
+              </div>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="ناوبری موبایل" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+    <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+      <span class="font-label text-label-sm">ذکر من</span>
+    </a>
+    <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-sm">خودسازی</span>
+    </a>
+    <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">تمرینات</span>
+    </a>
+    <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+      <span class="font-label text-label-sm">پشتیبانی</span>
+    </a>
+    <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+      <span class="font-label text-label-sm">حساب</span>
+    </a>
+  </nav>
+
+  <script>
+    let count = 0;
+    let target = 100;
+    let locked = false;
+
+    function toFa(num) {
+      return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function renderZekr() {
+      const remaining = Math.max(0, target - count);
+      const pct = Math.min(100, Math.round((count / Math.max(1, target)) * 100));
+      document.getElementById('zekr-big-number').textContent = toFa(count);
+      document.getElementById('zekr-status-text').textContent = `${toFa(count)} از ${toFa(target)} · ${toFa(remaining)} تا مانده`;
+      document.getElementById('stepper-zekr-count').textContent = `${toFa(count)} از ${toFa(target)}`;
+      document.getElementById('target-badge').textContent = `هدف: ${toFa(target)}`;
+      document.getElementById('zekr-progress-bar').style.width = `${pct}%`;
+    }
+
+    function incrementZekr(n) {
+      if (locked) return;
+      count += n;
+      renderZekr();
+    }
+
+    function setTarget(val) {
+      target = val;
+      renderZekr();
+    }
+
+    function applyCustomTarget() {
+      const input = document.getElementById('custom-target-input');
+      const val = parseInt(input.value, 10);
+      if (val > 0) {
+        target = val;
+        input.value = '';
+        renderZekr();
+      }
+    }
+
+    function addManualZekr() {
+      if (locked) return;
+      const input = document.getElementById('manual-add-input');
+      const val = parseInt(input.value, 10);
+      if (val > 0) {
+        count += val;
+        input.value = '';
+        renderZekr();
+      }
+    }
+
+    function toggleLockCounter() {
+      locked = !locked;
+      document.getElementById('lock-counter-label').textContent = locked ? 'باز کردن شمارنده' : 'بستن شمارنده برای امروز';
+      document.getElementById('tasbih-ring-btn').classList.toggle('opacity-50', locked);
+    }
+  </script>
+
+
+<script src="../assets/app.js" data-page="zekr" data-view="desktop"></script>
+</body></html>

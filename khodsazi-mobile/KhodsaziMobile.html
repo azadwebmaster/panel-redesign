@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خودسازی — موبایل</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-dark-on-surface truncate">گروه نمونه</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../gozaresh-mobile/GozareshMobile.html" aria-label="گزارش من" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+        </a>
+        <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+        </button>
+        <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full px-4 py-4 pb-24 flex flex-col gap-4">
+      <!-- Title & Mode Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-md text-dark-on-surface">جدول خودسازی</h1>
+        <div class="inline-flex items-center bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-1 gap-1">
+          <button id="m-all-btn" type="button" onclick="setMobileMode(&#39;all&#39;)" class="px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">همه</button>
+          <button id="m-one-btn" type="button" onclick="setMobileMode(&#39;one&#39;)" class="px-2.5 py-1 rounded-sm text-dark-on-surface-variant font-label text-label-sm">یکی‌یکی</button>
+        </div>
+      </div>
+
+      <!-- Streak, Multi-Month Calendar & Lock Rule -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="m-selected-date-label" class="font-label text-label-lg text-dark-on-surface">سه‌شنبه ۸ دی ۱۴۰۵</span>
+          <div class="flex items-center gap-1.5">
+            <button id="m-toggle-calendar-btn" type="button" onclick="toggleMobileCalendar()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">calendar_month</span>
+              <span>تقویم</span>
+            </button>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">local_fire_department</span>
+              <span>۴ روز</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Expandable Multi-Month Calendar -->
+        <div id="m-monthly-calendar-panel" hidden class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-2.5 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="انتخاب ماه">
+            <button type="button" data-month="mehr" onclick="selectMobileMonth(&#39;mehr&#39;)" class="m-month-tab px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">مهر</button>
+            <button type="button" data-month="aban" onclick="selectMobileMonth(&#39;aban&#39;)" class="m-month-tab px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">آبان</button>
+            <button type="button" data-month="azar" onclick="selectMobileMonth(&#39;azar&#39;)" class="m-month-tab px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">آذر</button>
+            <button type="button" data-month="dey" onclick="selectMobileMonth(&#39;dey&#39;)" class="m-month-tab px-2.5 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">دی ۱۴۰۵</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center font-label text-label-sm text-dark-on-surface-variant">
+            <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+          </div>
+          <div id="m-monthly-calendar-grid" class="grid grid-cols-7 gap-1"></div>
+        </div>
+
+        <!-- Selectable 7-Day Strip -->
+        <div id="m-seven-day-strip" class="grid grid-cols-7 gap-1">
+          <button type="button" data-day-key="dey-2" onclick="selectMobileDay(&#39;dey-2&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۲</span>
+<span class="x-g x-sg" dir="ltr" data-d="2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-3" onclick="selectMobileDay(&#39;dey-3&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۳</span>
+<span class="x-g x-sg" dir="ltr" data-d="3"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-4" onclick="selectMobileDay(&#39;dey-4&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۴</span>
+<span class="x-g x-sg" dir="ltr" data-d="4"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-error mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-5" onclick="selectMobileDay(&#39;dey-5&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۵</span>
+<span class="x-g x-sg" dir="ltr" data-d="5"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-6" onclick="selectMobileDay(&#39;dey-6&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۶</span>
+<span class="x-g x-sg" dir="ltr" data-d="6"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-7" onclick="selectMobileDay(&#39;dey-7&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۷</span>
+<span class="x-g x-sg" dir="ltr" data-d="7"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success mt-0.5"></span>
+          </button>
+          <button type="button" data-day-key="dey-8" onclick="selectMobileDay(&#39;dey-8&#39;)" class="m-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-secondary-container border border-dark-primary">
+            <span class="font-label text-label-sm text-dark-primary tabular-nums">۸</span>
+<span class="x-g x-sg" dir="ltr" data-d="8"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-primary mt-0.5"></span>
+          </button>
+        </div>
+
+        <!-- Edit & Save Lock Rule Bar -->
+        <div id="m-lock-rule-bar" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-dark-surface-container border border-dark-primary">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="m-lock-rule-icon" class="material-symbols-outlined text-dark-primary text-title-md shrink-0" aria-hidden="true">edit_note</span>
+            <span id="m-lock-rule-title" class="font-label text-label-sm text-dark-on-surface truncate">امروز در حال ثبت است</span>
+          </div>
+          <button id="m-lock-action-btn" type="button" onclick="toggleMobileDayLock()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span>
+            <span>ثبت نهایی</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sticky Progress & Search -->
+      <div class="sticky top-15 z-20 bg-dark-surface py-2 border-b border-dark-outline-variant flex flex-col gap-2.5">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span id="m-progress-text" class="font-label text-label-lg text-dark-on-surface tabular-nums">۱ از ۲۵ ثبت شده</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">بدون قضاوت</span>
+          </div>
+          <div class="w-full h-2 bg-dark-surface-container-highest rounded-full overflow-hidden">
+            <div id="m-progress-bar" class="bg-success h-2 rounded-full transition-all duration-300" style="width: 4%;"></div>
+          </div>
+        </div>
+        <div class="relative">
+          <span class="material-symbols-outlined text-dark-outline absolute right-3 top-2.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="m-trait-search" type="search" oninput="filterMobileTraits()" placeholder="جستجوی ویژگی..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline pr-10 pl-3 py-2 font-body text-body-md">
+        </div>
+      </div>
+
+      <!-- ALL VIEW -->
+      <div id="m-view-all" class="flex flex-col gap-4">
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-dark-on-surface">ویژگی‌های نیک</h2>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-success">
+              <span class="font-label text-label-lg text-dark-on-surface">نماز</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">داشتم</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">نشد</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+              <span class="font-label text-label-lg text-dark-on-surface">ذکر</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">داشتم</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">نشد</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+              <span class="font-label text-label-lg text-dark-on-surface">مهربانی</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">داشتم</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">نشد</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+              <span class="font-label text-label-lg text-dark-on-surface">صبر</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">داشتم</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">نشد</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+              <span class="font-label text-label-lg text-dark-on-surface">اخلاص</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">داشتم</button>
+                <button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">نشد</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-dark-on-surface">مراقب این‌ها باشیم</h2>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">تکبر</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">غرور</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">خودپسندی (عُجب)</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">ریا</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">حسادت</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">کینه</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">انتقام‌جویی</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">خشم بی‌جا</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">سوءظن</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">دروغ‌گویی</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">تهمت</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">غیبت</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">تحقیر دیگران</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">بخل</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">حرص</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">دنیاپرستی</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">شهوت‌پرستی</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">نفاق</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">خودخواهی</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+            <div class="flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-label text-label-lg text-dark-on-surface">قساوت قلب</span><div class="flex items-center gap-1.5"><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مراقب بودم</button><button type="button" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">پیش آمد</button></div></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ONE-BY-ONE VIEW -->
+      <div id="m-view-one" hidden class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-6 flex flex-col items-center gap-5">
+        <span class="font-label text-label-sm text-dark-primary tabular-nums">ویژگی نیک · ۲ از ۲۵</span>
+        <h2 class="font-display text-display-lg-mobile text-dark-on-surface">ذکر</h2>
+        <div class="w-full flex flex-col gap-2.5">
+          <button type="button" class="w-full py-3 rounded-md bg-dark-surface-container border border-dark-outline-variant font-title text-title-md">داشتم</button>
+          <button type="button" class="w-full py-3 rounded-md bg-dark-surface-container border border-dark-outline-variant font-title text-title-md">امروز نشد</button>
+        </div>
+        <div class="w-full flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+          <button type="button" class="font-label text-label-lg text-dark-primary">قبلی</button>
+          <button type="button" class="font-label text-label-lg text-dark-primary">بعدی</button>
+        </div>
+      </div>
+
+      <a href="../tamrinat-mobile/TamrinatMobile.html" class="w-full py-3 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center gap-2 font-label text-label-lg">
+        <span>مرحله‌ی بعد: تمرین‌ها</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="ناوبری موبایل" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+        <span class="font-label text-label-sm">ذکر من</span>
+      </a>
+      <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm">خودسازی</span>
+      </a>
+      <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm">تمرینات</span>
+      </a>
+      <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm">پشتیبانی</span>
+      </a>
+      <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm">حساب</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setMobileMode(m) {
+      document.getElementById('m-view-all').hidden = (m !== 'all');
+      document.getElementById('m-view-one').hidden = (m !== 'one');
+      document.getElementById('m-all-btn').className = m === 'all' ? 'px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm' : 'px-2.5 py-1 rounded-sm text-dark-on-surface-variant font-label text-label-sm';
+      document.getElementById('m-one-btn').className = m === 'one' ? 'px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm' : 'px-2.5 py-1 rounded-sm text-dark-on-surface-variant font-label text-label-sm';
+    }
+
+    const M_MONTHS = {
+      mehr: { label: 'مهر ۱۴۰۵', days: 30, offset: 4, missed: [6, 13, 27], today: null },
+      aban: { label: 'آبان ۱۴۰۵', days: 30, offset: 6, missed: [4, 18], today: null },
+      azar: { label: 'آذر ۱۴۰۵', days: 30, offset: 1, missed: [9, 21], today: null },
+      dey:  { label: 'دی ۱۴۰۵', days: 30, offset: 3, missed: [4], today: 8 }
+    };
+
+    const M_WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+    const M_PERSIAN = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    function mToFa(n) { return String(n).replace(/\d/g, d => M_PERSIAN[d]); }
+
+    let mCurrentMonth = 'dey';
+    let mSelectedDayKey = 'dey-8';
+    const mDayLocks = {
+      'dey-8': { locked: false, status: 'today' }
+    };
+
+    function getMobileDayState(key) {
+      if (mDayLocks[key]) return mDayLocks[key];
+      const [m, dStr] = key.split('-');
+      const d = parseInt(dStr, 10);
+      const isMissed = M_MONTHS[m].missed.includes(d);
+      mDayLocks[key] = { locked: true, status: isMissed ? 'missed' : 'saved' };
+      return mDayLocks[key];
+    }
+
+    function toggleMobileCalendar() {
+      const panel = document.getElementById('m-monthly-calendar-panel');
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      if (isHidden) renderMobileMonthGrid();
+    }
+
+    function selectMobileMonth(monthKey) {
+      mCurrentMonth = monthKey;
+      document.querySelectorAll('.m-month-tab').forEach(btn => {
+        const active = btn.dataset.month === monthKey;
+        btn.className = active
+          ? 'm-month-tab px-2.5 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+          : 'm-month-tab px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm';
+      });
+      renderMobileMonthGrid();
+    }
+
+    function renderMobileMonthGrid() {
+      const grid = document.getElementById('m-monthly-calendar-grid');
+      if (!grid) return;
+      const mData = M_MONTHS[mCurrentMonth];
+      let html = '';
+      for (let i = 0; i < mData.offset; i++) {
+        html += '<div></div>';
+      }
+      for (let d = 1; d <= mData.days; d++) {
+        const key = `${mCurrentMonth}-${d}`;
+        const isFuture = mCurrentMonth === 'dey' && d > mData.today;
+        const isToday = mCurrentMonth === 'dey' && d === mData.today;
+        const isSelected = mSelectedDayKey === key;
+        const state = isFuture ? { status: 'future' } : getMobileDayState(key);
+
+        let dotClass = 'bg-success';
+        if (state.status === 'missed') dotClass = 'bg-dark-error';
+        else if (isToday) dotClass = 'bg-dark-outline-variant';
+
+        if (isFuture) {
+          html += `<div class="flex flex-col items-center justify-center py-1 rounded-md text-dark-outline opacity-40">
+            <span class="font-label text-label-sm tabular-nums">${mToFa(d)}</span><span class="x-g" dir="ltr">${xG(mCurrentMonth,d)}</span>
+            <span class="w-1 h-1 rounded-full bg-transparent mt-0.5"></span>
+          </div>`;
+        } else {
+          const borderCls = isSelected
+            ? 'bg-dark-secondary-container border-dark-primary text-dark-primary'
+            : (state.status === 'missed'
+              ? 'bg-dark-surface-container-high border-dark-error/60 text-dark-error'
+              : 'bg-dark-surface-container-high border-dark-outline-variant text-dark-on-surface');
+          html += `<button type="button" onclick="selectMobileDay('${key}')" class="flex flex-col items-center justify-center py-1 rounded-md border ${borderCls}">
+            <span class="font-label text-label-sm tabular-nums">${mToFa(d)}</span><span class="x-g" dir="ltr">${xG(mCurrentMonth,d)}</span>
+            <span class="w-1 h-1 rounded-full ${dotClass} mt-0.5"></span>
+          </button>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectMobileDay(key) {
+      mSelectedDayKey = key;
+      const [m, dStr] = key.split('-');
+      const d = parseInt(dStr, 10);
+      const mData = M_MONTHS[m];
+      const weekday = M_WEEKDAYS[(mData.offset + d - 1) % 7];
+      const state = getMobileDayState(key);
+
+      const dateLabel = document.getElementById('m-selected-date-label');
+      const suffix = state.status === 'missed' ? ' (ثبت‌نشده)' : '';
+      dateLabel.textContent = `${weekday} ${mToFa(d)} ${mData.label}${suffix}`;
+
+      document.querySelectorAll('.m-day-strip-btn').forEach(btn => {
+        const active = btn.dataset.dayKey === key;
+        if (active) {
+          btn.className = 'm-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-secondary-container border border-dark-primary';
+        } else {
+          btn.className = 'm-day-strip-btn flex flex-col items-center py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant';
+        }
+      });
+
+      renderMobileMonthGrid();
+      updateMobileLockUI();
+    }
+
+    function toggleMobileDayLock() {
+      const state = getMobileDayState(mSelectedDayKey);
+      state.locked = !state.locked;
+      if (!state.locked && state.status === 'missed') {
+        state.status = 'compensating';
+      } else if (state.locked && state.status === 'compensating') {
+        state.status = 'saved';
+      }
+      updateMobileLockUI();
+      renderMobileMonthGrid();
+    }
+
+    function updateMobileLockUI() {
+      const state = getMobileDayState(mSelectedDayKey);
+      const bar = document.getElementById('m-lock-rule-bar');
+      const icon = document.getElementById('m-lock-rule-icon');
+      const title = document.getElementById('m-lock-rule-title');
+      const btn = document.getElementById('m-lock-action-btn');
+      const isToday = mSelectedDayKey === 'dey-8';
+
+      if (state.locked) {
+        if (state.status === 'missed') {
+          bar.className = 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-dark-error-container/25 border border-dark-error';
+          icon.textContent = 'event_busy';
+          icon.className = 'material-symbols-outlined text-dark-error text-title-md shrink-0';
+          title.textContent = 'ثبت‌نشده — قفل است';
+          btn.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+          btn.innerHTML = '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock_open</span><span>ثبت جبرانی</span>';
+        } else {
+          bar.className = 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-dark-surface-container border border-dark-outline-variant';
+          icon.textContent = 'lock';
+          icon.className = 'material-symbols-outlined text-success text-title-md shrink-0';
+          title.textContent = isToday ? 'امروز ثبت نهایی و قفل شد' : 'ثبت‌شده و قفل است';
+          btn.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm';
+          btn.innerHTML = '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock_open</span><span>باز کردن</span>';
+        }
+      } else {
+        bar.className = 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-dark-surface-container border border-dark-primary';
+        icon.textContent = 'edit_note';
+        icon.className = 'material-symbols-outlined text-dark-primary text-title-md shrink-0';
+        title.textContent = isToday ? 'امروز در حال ثبت است' : 'در حال ویرایش';
+        btn.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm';
+        btn.innerHTML = `<span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span><span>${isToday ? 'ثبت نهایی' : 'ذخیره و قفل'}</span>`;
+      }
+
+      const traitContainers = [document.getElementById('m-view-all'), document.getElementById('m-view-one')];
+      traitContainers.forEach(c => {
+        if (!c) return;
+        c.querySelectorAll('button').forEach(b => {
+          b.disabled = state.locked;
+        });
+        c.classList.toggle('opacity-60', state.locked);
+        c.classList.toggle('pointer-events-none', state.locked);
+      });
+    }
+
+    function filterMobileTraits() {
+      const q = (document.getElementById('m-trait-search')?.value || '').trim();
+      const rows = document.querySelectorAll('#m-view-all section > div > div');
+      rows.forEach(row => {
+        const name = (row.querySelector('span')?.textContent || '').trim();
+        row.hidden = !(!q || name.includes(q));
+      });
+    }
+
+    function updateMobileProgress() {
+      const rows = document.querySelectorAll('#m-view-all section > div > div');
+      let done = 0;
+      rows.forEach(row => {
+        const status = row.dataset.status || (row.classList.contains('border-success') ? 'good' : 'unmarked');
+        row.dataset.status = status;
+        if (status !== 'unmarked') done++;
+      });
+      const total = rows.length || 25;
+      const pct = Math.round((done / total) * 100);
+      const pText = document.getElementById('m-progress-text');
+      const pBar = document.getElementById('m-progress-bar');
+      if (pText) pText.textContent = `${mToFa(done)} از ${mToFa(total)} ثبت شده`;
+      if (pBar) pBar.style.width = `${pct}%`;
+
+      const stripBtn = document.querySelector(`.m-day-strip-btn[data-day-key="${mSelectedDayKey}"]`);
+      if (stripBtn && mSelectedDayKey !== 'dey-8') {
+        const dot = stripBtn.querySelector('span:last-child');
+        if (dot) {
+          dot.className = done > 0 ? 'w-1.5 h-1.5 rounded-full bg-success mt-0.5' : 'w-1.5 h-1.5 rounded-full bg-dark-error mt-0.5';
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateMobileLockUI();
+      updateMobileProgress();
+
+      const viewAll = document.getElementById('m-view-all');
+      if (viewAll) {
+        viewAll.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          if (!btn || btn.disabled) return;
+          const row = btn.closest('section > div > div');
+          if (!row) return;
+          const buttons = Array.from(row.querySelectorAll('button'));
+          if (buttons.length !== 2) return;
+          const isPositiveBtn = btn === buttons[0];
+          const label = btn.textContent.trim();
+          const currentStatus = row.dataset.status || 'unmarked';
+          const targetStatus = isPositiveBtn ? 'good' : 'happened';
+
+          if (currentStatus === targetStatus) {
+            row.dataset.status = 'unmarked';
+            row.className = 'flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant';
+            buttons[0].className = 'px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm';
+            buttons[1].className = 'px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm';
+          } else if (targetStatus === 'good') {
+            row.dataset.status = 'good';
+            row.className = 'flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border border-success';
+            buttons[0].className = 'px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm';
+            buttons[1].className = 'px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm';
+          } else {
+            row.dataset.status = 'happened';
+            const isMissedGood = label === 'نشد';
+            row.className = `flex items-center justify-between p-2.5 rounded-md bg-dark-surface-container border ${isMissedGood ? 'border-warning' : 'border-dark-error'}`;
+            buttons[0].className = 'px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm';
+            buttons[1].className = isMissedGood
+              ? 'px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm'
+              : 'px-2.5 py-1 rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+          }
+          updateMobileProgress();
+        });
+      }
+    });
+  </script>
+
+
+<script src="../assets/app.js" data-page="khodsazi" data-view="mobile"></script>
+</body></html>

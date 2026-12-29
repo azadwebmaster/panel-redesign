@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حساب من — پنل اعضای گروه نمونه</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop RTL Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:self-start bg-dark-surface-container-low border-l border-dark-outline-variant min-h-screen flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-dark-on-surface">گروه نمونه</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پنل تمرین روزانه</span>
+          </div>
+        </div>
+
+        <nav aria-label="منوی اصلی" class="flex flex-col gap-1.5">
+          <a href="../zekr-desktop/ZekrDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+            <span class="font-label text-label-lg">ذکر من</span>
+          </a>
+          <a href="../khodsazi-desktop/KhodsaziDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">خودسازی</span>
+          </a>
+          <a href="../gozaresh-desktop/GozareshDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg">گزارش من</span>
+          </a>
+          <a href="../tamrinat-desktop/TamrinatDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">تمرینات</span>
+          </a>
+          <a href="../poshtibani-desktop/PoshtibaniDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">پشتیبانی</span>
+          </a>
+          <a href="../hesab-desktop/HesabDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">حساب</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ک</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-on-surface">کاربر نمونه</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin lg:px-gutter-xl py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-dark-on-surface">پنل اعضای گروه نمونه</span>
+          <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">· کاربر نمونه · نمونه‌ی طراحی</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span class="font-label text-label-sm">English</span>
+          </button>
+          <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+          <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-sm">خروج</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-4xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">settings</span>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface">حساب من</h1>
+        </div>
+
+        <!-- Profile Summary -->
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-headline text-headline-md shrink-0">ک</div>
+          <div class="flex flex-col gap-1">
+            <span class="font-title text-title-md text-dark-on-surface">نام: کاربر نمونه</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">نام کاربری: sample.user</span>
+          </div>
+        </section>
+
+        <!-- Telegram Reminder -->
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-warning mt-0.5" aria-hidden="true">notifications</span>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-dark-on-surface">یادآوری تلگرام</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">ابتدا ربات را باز کنید و «اشتراک‌گذاری شماره و آیدی من» را بزنید.</p>
+            </div>
+          </div>
+          <button type="button" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span>باز کردن ربات در تلگرام</span>
+          </button>
+        </section>
+
+        <!-- Change Password -->
+        <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-dark-outline" aria-hidden="true">lock</span>
+              <h2 class="font-title text-title-md text-dark-on-surface">تغییر رمز عبور</h2>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">در نمونه‌ی طراحی غیرفعال است</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-dark-on-surface">رمز فعلی</span>
+              <input type="password" disabled placeholder="••••••••" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-outline px-4 py-2.5 font-body text-body-md opacity-60 cursor-not-allowed">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-dark-on-surface">رمز جدید (حداقل ۶ نویسه)</span>
+              <input type="password" disabled placeholder="••••••••" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-outline px-4 py-2.5 font-body text-body-md opacity-60 cursor-not-allowed">
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" disabled class="px-5 py-2.5 rounded-md bg-dark-surface-container-high text-dark-outline cursor-not-allowed opacity-60 font-label text-label-lg">
+              <span>تغییر رمز</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="ناوبری موبایل" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+    <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+      <span class="font-label text-label-sm">ذکر من</span>
+    </a>
+    <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-sm">خودسازی</span>
+    </a>
+    <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">تمرینات</span>
+    </a>
+    <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+      <span class="font-label text-label-sm">پشتیبانی</span>
+    </a>
+    <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+      <span class="font-label text-label-sm">حساب</span>
+    </a>
+  </nav>
+
+
+<script src="../assets/app.js" data-page="hesab" data-view="desktop"></script>
+</body></html>

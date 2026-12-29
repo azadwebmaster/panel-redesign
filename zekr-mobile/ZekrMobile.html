@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ذکر من — موبایل</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-dark-on-surface truncate">گروه نمونه</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="../gozaresh-mobile/GozareshMobile.html" aria-label="گزارش من" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+        </a>
+        <button type="button" aria-label="تغییر تم" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+        </button>
+        <button type="button" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full px-4 py-4 pb-24 flex flex-col gap-4">
+      <!-- Announcement Banner -->
+      <div id="announcement-banner" class="bg-warning-container text-on-warning-container rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2 border border-dark-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">campaign</span>
+          <p class="font-body text-body-md text-on-warning-container">شروع تمرینات از امروز است؛ نیاز به ذکر در سامانه نیست.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;announcement-banner&#39;).hidden = true" aria-label="بستن اعلان" class="p-1 text-on-warning-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Compact Journey Progress -->
+      <section aria-label="مسیر امروز" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">مسیر روزانه · سه‌شنبه ۸ دی</span>
+          <span class="font-label text-label-sm text-dark-primary tabular-nums">مرحله ۱ از ۳</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="../zekr-mobile/ZekrMobile.html" class="p-2 rounded-md bg-dark-secondary-container border border-dark-primary flex flex-col items-center gap-0.5 text-center">
+            <span class="font-label text-label-sm text-dark-on-surface">۱. ذکر</span>
+            <span class="font-label text-label-sm text-dark-primary tabular-nums">۰/۱۰۰</span>
+          </a>
+          <a href="../khodsazi-mobile/KhodsaziMobile.html" class="p-2 rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col items-center gap-0.5 text-center">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">۲. خودسازی</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۱/۲۵</span>
+          </a>
+          <a href="../tamrinat-mobile/TamrinatMobile.html" class="p-2 rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col items-center gap-0.5 text-center">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">۳. تمرین‌ها</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۰/۳</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Hero Zekr & Counter -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col items-center gap-4">
+        <div class="w-full flex items-center justify-between">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-dark-primary">ذکر اختصاصی شما</span>
+            <h1 class="font-display text-display-lg-mobile text-dark-on-surface">سبحان الله</h1>
+          </div>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant bg-dark-surface-container px-2.5 py-1 rounded-full border border-dark-outline-variant">12/29</span>
+        </div>
+
+        <span id="zekr-status-text" class="font-label text-label-lg text-dark-on-surface-variant tabular-nums">۰ از ۱۰۰ · ۱۰۰ تا مانده</span>
+
+        <button id="tasbih-ring-btn" type="button" onclick="incrementZekr(1)" aria-label="شمردن ذکر" class="w-44 h-44 rounded-full bg-dark-surface-container flex flex-col items-center justify-center gap-1.5 border-4 border-dark-primary-container active:scale-95 transition-transform duration-state-change">
+          <span id="zekr-big-number" class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums">۰</span>
+          <span class="font-label text-label-sm text-dark-primary">روی دایره بزنید</span>
+        </button>
+
+        <div class="w-full grid grid-cols-2 gap-2">
+          <button type="button" onclick="incrementZekr(1)" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span>یکی اضافه کن</span>
+          </button>
+          <button type="button" onclick="toggleLockCounter()" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_clock</span>
+            <span id="lock-counter-label">بستن شمارنده</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Target Selection -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface">تعداد هدف</span>
+          <span id="target-badge" class="font-label text-label-sm text-dark-primary tabular-nums">هدف: ۱۰۰</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setTarget(33)" class="py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg tabular-nums">۳۳</button>
+          <button type="button" onclick="setTarget(100)" class="py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg tabular-nums">۱۰۰</button>
+          <button type="button" onclick="setTarget(401)" class="py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg tabular-nums">۴۰۱</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="custom-target-input" type="number" inputmode="numeric" placeholder="عدد دلخواه" class="flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline px-3 py-2 font-body text-body-md">
+          <button type="button" onclick="applyCustomTarget()" class="px-4 py-2 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg">ثبت</button>
+        </div>
+      </section>
+
+      <!-- Manual Tasbih -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-dark-on-surface">ذکر را با ذکرشمار خودتان گفته‌اید؟</h2>
+        <div class="flex items-center gap-2">
+          <input id="manual-add-input" type="number" inputmode="numeric" placeholder="مثلاً ۱۰۰" class="flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline px-3 py-2 font-body text-body-md">
+          <button type="button" onclick="addManualZekr()" class="px-4 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">افزودن</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="ناوبری موبایل" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../zekr-mobile/ZekrMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+        <span class="font-label text-label-sm">ذکر من</span>
+      </a>
+      <a href="../khodsazi-mobile/KhodsaziMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm">خودسازی</span>
+      </a>
+      <a href="../tamrinat-mobile/TamrinatMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm">تمرینات</span>
+      </a>
+      <a href="../poshtibani-mobile/PoshtibaniMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm">پشتیبانی</span>
+      </a>
+      <a href="../hesab-mobile/HesabMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm">حساب</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let count = 0; let target = 100; let locked = false;
+    function toFa(n) { return n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+    function renderZekr() {
+      const rem = Math.max(0, target - count);
+      document.getElementById('zekr-big-number').textContent = toFa(count);
+      document.getElementById('zekr-status-text').textContent = `${toFa(count)} از ${toFa(target)} · ${toFa(rem)} تا مانده`;
+      document.getElementById('target-badge').textContent = `هدف: ${toFa(target)}`;
+    }
+    function incrementZekr(n) { if (!locked) { count += n; renderZekr(); } }
+    function setTarget(v) { target = v; renderZekr(); }
+    function applyCustomTarget() { const v = parseInt(document.getElementById('custom-target-input').value, 10); if (v > 0) { target = v; renderZekr(); } }
+    function addManualZekr() { const v = parseInt(document.getElementById('manual-add-input').value, 10); if (!locked && v > 0) { count += v; renderZekr(); } }
+    function toggleLockCounter() { locked = !locked; document.getElementById('lock-counter-label').textContent = locked ? 'باز کردن' : 'بستن شمارنده'; }
+  </script>
+
+
+<script src="../assets/app.js" data-page="zekr" data-view="mobile"></script>
+</body></html>
