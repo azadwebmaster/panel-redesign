@@ -1,0 +1,1116 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل یکپارچه اعضای گروه نمونه — نسخه کامل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#002114',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#452700',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    /* Light Mode overrides mapped directly to DESIGN.md / tailwind.config.js light-* tokens */
+    html.light .bg-dark-surface { background-color: #FAF8FF !important; }
+    html.light .bg-dark-surface-container-lowest { background-color: #FFFFFF !important; }
+    html.light .bg-dark-surface-container-low { background-color: #F3F3FE !important; }
+    html.light .bg-dark-surface-container { background-color: #EDEDF9 !important; }
+    html.light .bg-dark-surface-container-high { background-color: #E7E7F3 !important; }
+    html.light .bg-dark-surface-container-highest { background-color: #E1E2ED !important; }
+    html.light .bg-dark-surface-bright { background-color: #FAF8FF !important; }
+    html.light .text-dark-on-surface { color: #191B23 !important; }
+    html.light .text-dark-on-surface-variant { color: #434655 !important; }
+    html.light .text-dark-primary { color: #004AC6 !important; }
+    html.light .bg-dark-secondary-container { background-color: #ACBFFF !important; }
+    html.light .text-dark-on-secondary-container { color: #394C84 !important; }
+    html.light .border-dark-outline-variant { border-color: #C3C6D7 !important; }
+    html.light .border-dark-primary { border-color: #004AC6 !important; }
+    html.light .bg-dark-error { background-color: #BA1A1A !important; }
+    html.light .text-dark-error { color: #BA1A1A !important; }
+    html.light .bg-dark-error-container { background-color: #FFDAD6 !important; }
+    html.light .text-dark-on-error-container { color: #93000A !important; }
+    html.light .border-dark-error { border-color: #BA1A1A !important; }
+    html.light .bg-success-container { background-color: #D1FAE5 !important; }
+    html.light .text-on-success-container { color: #065F46 !important; }
+    html.light .bg-warning-container { background-color: #FEF3C7 !important; }
+    html.light .text-on-warning-container { color: #92400E !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] antialiased transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop RTL Sticky Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:self-start bg-dark-surface-container-low border-l border-dark-outline-variant min-h-[1024px] flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-dark-on-surface">گروه نمونه</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">پنل یکپارچه روزانه</span>
+          </div>
+        </div>
+
+        <nav aria-label="منوی اصلی" class="flex flex-col gap-1.5">
+          <button type="button" data-nav="zekr" onclick="switchView(&#39;zekr&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+            <span class="font-label text-label-lg">ذکر من</span>
+          </button>
+          <button type="button" data-nav="khodsazi" onclick="switchView(&#39;khodsazi&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">خودسازی</span>
+          </button>
+          <button type="button" data-nav="gozaresh" onclick="switchView(&#39;gozaresh&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span class="font-label text-label-lg">گزارش من</span>
+          </button>
+          <button type="button" data-nav="tamrinat" onclick="switchView(&#39;tamrinat&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">تمرینات</span>
+          </button>
+          <button type="button" data-nav="poshtibani" onclick="switchView(&#39;poshtibani&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">پشتیبانی</span>
+          </button>
+          <button type="button" data-nav="hesab" onclick="switchView(&#39;hesab&#39;)" class="side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg">حساب</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="bg-dark-surface-container rounded-md p-3 border border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">ک</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-on-surface">کاربر نمونه</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin lg:px-gutter-xl py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-dark-on-surface truncate">پنل اعضای گروه نمونه</span>
+          <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">· کاربر نمونه · نسخه یکپارچه</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="switchView(&#39;gozaresh&#39;)" aria-label="گزارش من" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+          </button>
+          <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="تغییر تم روشن و تاریک" class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+            <span id="theme-toggle-label" class="hidden sm:inline font-label text-label-sm">حالت روشن</span>
+          </button>
+          <button type="button" onclick="switchView(&#39;poshtibani&#39;)" aria-label="راهنما" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-lg pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+
+        <!-- VIEW 1: ZEKR -->
+        <div id="view-zekr" class="app-view flex flex-col gap-gutter-lg">
+          <section aria-label="مسیر روزانه امروز" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">مسیر روزانه امروز · سه‌شنبه ۸ دی</span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">مرحله ۱ از ۳</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="switchView(&#39;zekr&#39;)" class="text-right flex items-center justify-between gap-3 p-3 rounded-md bg-dark-secondary-container border border-dark-primary">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm tabular-nums">۱</span>
+                  <span class="font-label text-label-lg text-dark-on-surface">ذکر روزانه</span>
+                </div>
+                <span id="stepper-zekr-count" class="font-label text-label-sm text-dark-primary tabular-nums">۰ از ۱۰۰</span>
+              </button>
+              <button type="button" onclick="switchView(&#39;khodsazi&#39;)" class="text-right flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums">۲</span>
+                  <span class="font-label text-label-lg text-dark-on-surface-variant">جدول خودسازی</span>
+                </div>
+                <span id="stepper-khod-count" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۱ از ۲۵</span>
+              </button>
+              <button type="button" onclick="switchView(&#39;tamrinat&#39;)" class="text-right flex items-center justify-between gap-3 p-3 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums">۳</span>
+                  <span class="font-label text-label-lg text-dark-on-surface-variant">تمرین‌های امروز</span>
+                </div>
+                <span id="stepper-tamrin-count" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">۰ از ۳</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col items-center text-center gap-6">
+            <div class="flex flex-col items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">ذکر امروز · هدف ۱۰۰ مرتبه</span>
+              <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-dark-on-surface">سُبْحَانَ اللَّهِ وَ بِحَمْدِهِ</h1>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-balance">با هر تکرار دکمه زیر را لمس کنید تا شمارش روزانه ثبت شود.</p>
+            </div>
+
+            <div class="w-full max-w-md flex flex-col gap-2">
+              <div class="flex items-center justify-between font-label text-label-sm text-dark-on-surface-variant tabular-nums">
+                <span>پیشرفت امروز</span>
+                <span id="zekr-pct">۰٪</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+                <div id="zekr-progress-bar" class="h-full bg-dark-primary rounded-full transition-all duration-150" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <button type="button" onclick="incrementZekr()" class="w-40 h-40 rounded-full bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary shadow-lg flex flex-col items-center justify-center gap-1 transition-transform active:scale-95">
+              <span id="zekr-big-count" class="font-display text-display-lg tabular-nums">۰</span>
+              <span class="font-label text-label-sm">لمس برای شمارش</span>
+            </button>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="decrementZekr()" class="px-4 py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm">کاهش ۱</button>
+              <button type="button" onclick="resetZekr()" class="px-4 py-2 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-error font-label text-label-sm">بازنشانی</button>
+              <button type="button" onclick="switchView(&#39;khodsazi&#39;)" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-dark-secondary-container text-dark-primary font-label text-label-sm">
+                <span>ادامه به خودسازی</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: KHODSAZI -->
+        <div id="view-khodsazi" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">check_circle</span>
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">جدول خودسازی روزانه</h1>
+            </div>
+            <div class="flex items-center gap-1.5 bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-1">
+              <button type="button" id="khod-mode-all" onclick="setKhodMode(&#39;all&#39;)" class="px-3 py-1 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">همه با هم</button>
+              <button type="button" id="khod-mode-one" onclick="setKhodMode(&#39;one&#39;)" class="px-3 py-1 rounded-md text-dark-on-surface-variant font-label text-label-sm">یکی‌یکی</button>
+            </div>
+          </div>
+
+          <!-- Multi-Month Selector, Selectable 7-Day Strip & Full Calendar -->
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeKhodMonth(-1)" aria-label="ماه قبل" class="w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </button>
+                <span id="khod-month-label" class="font-title text-title-md text-dark-on-surface min-w-[96px] text-center">دی ۱۴۰۵</span>
+                <button type="button" onclick="changeKhodMonth(1)" aria-label="ماه بعد" class="w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                </button>
+              </div>
+              <button id="khod-cal-toggle-btn" type="button" onclick="toggleKhodCalendar()" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+                <span id="khod-cal-toggle-label">تقویم ماهانه</span>
+              </button>
+            </div>
+
+            <!-- Selectable 7-Day Strip -->
+            <div id="khod-week-strip" class="grid grid-cols-7 gap-1.5 pt-2 border-t border-dark-outline-variant"></div>
+
+            <!-- Expandable Full Month Calendar -->
+            <div id="khod-month-calendar" hidden class="pt-3 border-t border-dark-outline-variant flex flex-col gap-2">
+              <div class="grid grid-cols-7 gap-1 text-center font-label text-label-sm text-dark-on-surface-variant">
+                <span>ش</span><span>۱ش</span><span>۲ش</span><span>۳ش</span><span>۴ش</span><span>۵ش</span><span class="text-dark-error">ج</span>
+              </div>
+              <div id="khod-month-grid" class="grid grid-cols-7 gap-1"></div>
+            </div>
+
+            <!-- Edit & Save Rule Bar -->
+            <div class="pt-3 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-dark-primary text-title-md shrink-0" aria-hidden="true">gavel</span>
+                <span id="khod-rule-text" class="font-body text-body-md text-dark-on-surface-variant">سه‌شنبه ۸ دی (امروز) · ثبت و تغییر تا پایان روز آزاد است.</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="khod-day-status-pill" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">در حال ثبت</span>
+                <button id="khod-day-action-btn" type="button" onclick="handleKhodRuleAction()" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">ثبت نهایی امروز</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Progress & Filter Bar -->
+          <div class="sticky top-15 z-20 bg-dark-surface py-2">
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">ثبت‌شده امروز:</span>
+                <span id="khod-done-badge" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm tabular-nums">۱ از ۲۵</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-kfilter="all" onclick="setKhodFilter(&#39;all&#39;)" class="khod-filter-chip px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">همه (۲۵)</button>
+                <button type="button" data-kfilter="good" onclick="setKhodFilter(&#39;good&#39;)" class="khod-filter-chip px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">خوب‌ها (۵)</button>
+                <button type="button" data-kfilter="watch" onclick="setKhodFilter(&#39;watch&#39;)" class="khod-filter-chip px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">مراقبتی‌ها (۲۰)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="khod-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div id="khod-one-container" hidden class="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-gutter-lg flex flex-col items-center text-center gap-4">
+            <span id="khod-one-idx" class="font-label text-label-sm text-dark-primary tabular-nums">مورد ۱ از ۲۵</span>
+            <h2 id="khod-one-title" class="font-headline text-headline-md text-dark-on-surface"></h2>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="toggleOneKhod(true)" class="px-5 py-2.5 rounded-md bg-success-container text-on-success-container font-label text-label-lg">موفق بودم</button>
+              <button type="button" onclick="toggleOneKhod(false)" class="px-5 py-2.5 rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-lg">نیاز به مراقبت</button>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button type="button" onclick="stepKhodOne(-1)" class="px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm">قبلی</button>
+              <button type="button" onclick="stepKhodOne(1)" class="px-3 py-1.5 rounded-md bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm">بعدی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: GOZARESH -->
+        <div id="view-gozaresh" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">insights</span>
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">گزارش عملکرد و روند</h1>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">هفته جاری</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">میانگین ذکر روزانه</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums">۹۴ از ۱۰۰</span>
+            </div>
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">پایبندی خودسازی</span>
+              <span class="font-headline text-headline-lg text-success tabular-nums">۸۶٪</span>
+            </div>
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">روزهای ثبت‌شده</span>
+              <span class="font-headline text-headline-lg text-dark-primary tabular-nums">۶ از ۷ روز</span>
+            </div>
+          </div>
+
+          <!-- Interactive 7-Day Chart (Friday missed in red) -->
+          <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-dark-on-surface">نمودار هفتگی (برای جزئیات روی هر روز کلیک کنید)</h2>
+              <div class="flex items-center gap-3 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>ثبت‌شده</span>
+                <span class="inline-flex items-center gap-1.5 text-dark-error"><span class="w-2.5 h-2.5 rounded-full bg-dark-error"></span>انجام‌نشده</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 h-44 items-end pt-4 border-b border-dark-outline-variant pb-3">
+              <button type="button" onclick="selectGozareshDay(0)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 85%;"></div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">شنبه</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(1)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 92%;"></div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">۱ش</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(2)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 78%;"></div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">۲ش</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(3)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md bg-dark-surface-container ring-1 ring-dark-primary">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 60%;"></div>
+                <span class="font-label text-label-sm text-dark-primary">۳ش</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(4)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 95%;"></div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">۴ش</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(5)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-primary rounded-t-md" style="height: 88%;"></div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">۵ش</span>
+              </button>
+              <button type="button" onclick="selectGozareshDay(6)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
+                <div class="w-full max-w-[32px] bg-dark-error rounded-t-md" style="height: 20%;"></div>
+                <span class="font-label text-label-sm text-dark-error">جمعه</span>
+              </button>
+            </div>
+
+            <div id="g-day-detail" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="g-detail-day" class="font-title text-title-md text-dark-on-surface">سه‌شنبه ۸ دی (امروز)</span>
+                <span id="g-detail-badge" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">در حال انجام</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 font-label text-label-sm text-dark-on-surface-variant tabular-nums">
+                <span id="g-detail-zekr">ذکر: ۶۰ از ۱۰۰</span>
+                <span id="g-detail-khod">خودسازی: ۱۵ از ۲۵</span>
+                <span id="g-detail-tamrin">تمرینات: ۲ از ۳</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 4: TAMRINAT -->
+        <div id="view-tamrinat" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">menu_book</span>
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">تمرینات و دعاهای روزانه</h1>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">روز ۳ از ۱۴</span>
+          </div>
+
+          <div class="sticky top-15 z-20 bg-dark-surface py-2">
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant ml-1">دوره:</span>
+                <button type="button" data-period="all" onclick="setPeriodFilter(&#39;all&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">همه</button>
+                <button type="button" data-period="week1" onclick="setPeriodFilter(&#39;week1&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">هفته اول و دوم</button>
+                <button type="button" data-period="prayers" onclick="setPeriodFilter(&#39;prayers&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">دعاهای هر روز</button>
+                <button type="button" data-period="edu" onclick="setPeriodFilter(&#39;edu&#39;)" class="period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">مطالب آموزشی</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-practice="all" onclick="setPracticeFilter(&#39;all&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">همه تمرین‌ها</button>
+                <button type="button" data-practice="p1" onclick="setPracticeFilter(&#39;p1&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">تمرین اول</button>
+                <button type="button" data-practice="p2" onclick="setPracticeFilter(&#39;p2&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">تمرین دوم</button>
+                <button type="button" data-practice="p3" onclick="setPracticeFilter(&#39;p3&#39;)" class="practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">تمرین سوم</button>
+                <button id="undone-filter-btn" type="button" onclick="toggleUndoneFilter()" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-dark-error shrink-0"></span>
+                  <span>فقط انجام‌نشده‌ها</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section id="sec-period1" class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-dark-on-surface">دو هفته‌ی اول · تمرین‌های ۱۴ روزه</h2>
+              <span id="tamrin-done-count" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">امروز ۰ از ۳ انجام شده</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+              <article id="card-p1" class="bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm">صوت · ۱۴ روزه</span>
+                  <h3 class="font-title text-title-md text-dark-on-surface">تمرین اول: ختم ذکر یونسیه</h3>
+                  <p class="font-body text-body-md text-dark-on-surface-variant">فایل صوتی راهنما و آداب ختم روزانه ذکر یونسیه.</p>
+                </div>
+                <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                  <span id="status-p1" class="px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                  <button type="button" onclick="openPracticeModal(&#39;p1&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">مشاهده و ثبت</button>
+                </footer>
+              </article>
+              <article id="card-p2" class="bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">متن · ۱۴ روزه</span>
+                  <h3 class="font-title text-title-md text-dark-on-surface">تمرین دوم: آماده‌سازی کالبد</h3>
+                  <p class="font-body text-body-md text-dark-on-surface-variant">تمرین آماده‌سازی کالبد برای برون‌فکنی و آرام‌سازی.</p>
+                </div>
+                <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                  <span id="status-p2" class="px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                  <button type="button" onclick="openPracticeModal(&#39;p2&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">مشاهده و ثبت</button>
+                </footer>
+              </article>
+              <article id="card-p3" class="bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">متن · ۱۴ روزه</span>
+                  <h3 class="font-title text-title-md text-dark-on-surface">تمرین سوم: کنترل زبان</h3>
+                  <p class="font-body text-body-md text-dark-on-surface-variant">تمرین خودسازی و مراقبت روزانه از گفتار و سکوت آگاهانه.</p>
+                </div>
+                <footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
+                  <span id="status-p3" class="px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+                  <button type="button" onclick="openPracticeModal(&#39;p3&#39;)" class="px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">مشاهده و ثبت</button>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <section id="sec-prayers" class="flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-dark-on-surface">دعاهای هر روز</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button id="card-d1" type="button" onclick="openPracticeModal(&#39;d1&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+                <span class="font-title text-title-md text-dark-on-surface">دعای صبحگاهی و شکرگزاری</span>
+                <span id="status-d1" class="self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+              </button>
+              <button id="card-d2" type="button" onclick="openPracticeModal(&#39;d2&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+                <span class="font-title text-title-md text-dark-on-surface">دعای شکرگزاری نیم‌روزی</span>
+                <span id="status-d2" class="self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+              </button>
+              <button id="card-d3" type="button" onclick="openPracticeModal(&#39;d3&#39;)" class="text-right bg-dark-surface-container-low border border-dark-error rounded-lg p-gutter-md flex flex-col justify-between gap-3">
+                <span class="font-title text-title-md text-dark-on-surface">دعای شبانه و تزکیه نفس</span>
+                <span id="status-d3" class="self-start px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">انجام‌نشده</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="sec-edu" class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-dark-primary">مطالب آموزشی · تصویر</span>
+              <h3 class="font-title text-title-md text-dark-on-surface">هندسه مقدسه</h3>
+            </div>
+            <button type="button" onclick="openPracticeModal(&#39;edu1&#39;)" class="px-3 py-1.5 rounded-md bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">مطالعه</button>
+          </section>
+        </div>
+
+        <!-- VIEW 5: POSHTIBANI -->
+        <div id="view-poshtibani" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">chat</span>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface">پشتیبانی و ارتباط با مربی</h1>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="self-start bg-dark-surface-container rounded-lg p-3 max-w-lg">
+                <span class="font-label text-label-sm text-dark-primary block mb-1">مربی گروه</span>
+                <p class="font-body text-body-md text-dark-on-surface">سلام وقت بخیر. اگر در انجام تمرین‌های هفته اول سوالی دارید همینجا بپرسید.</p>
+              </div>
+              <div id="support-thread" class="flex flex-col gap-2"></div>
+            </div>
+            <form onsubmit="sendSupportMsg(event)" class="flex items-center gap-2 pt-2 border-t border-dark-outline-variant">
+              <input id="support-input" type="text" placeholder="پیام خود را بنویسید..." class="flex-1 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-3 py-2 font-body text-body-md">
+              <button type="submit" class="px-4 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">ارسال</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- VIEW 6: HESAB -->
+        <div id="view-hesab" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">settings</span>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface">حساب کاربری و تنظیمات</h1>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+            <div class="flex items-center justify-between pb-3 border-b border-dark-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-dark-on-surface">کاربر نمونه</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">sample.user · گروه نمونه</span>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">عضویت فعال</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-on-surface">ظاهر برنامه (حالت روشن / تاریک)</span>
+                <span class="font-body text-body-md text-dark-on-surface-variant">تغییر آنی تم در تمام بخش‌های پنل</span>
+              </div>
+              <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">تغییر تم</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="ناوبری موبایل" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-dark-surface-container-low border-t border-dark-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+    <button type="button" data-mnav="zekr" onclick="switchView(&#39;zekr&#39;)" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">adjust</span>
+      <span class="font-label text-label-sm">ذکر من</span>
+    </button>
+    <button type="button" data-mnav="khodsazi" onclick="switchView(&#39;khodsazi&#39;)" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-sm">خودسازی</span>
+    </button>
+    <button type="button" data-mnav="tamrinat" onclick="switchView(&#39;tamrinat&#39;)" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">تمرینات</span>
+    </button>
+    <button type="button" data-mnav="poshtibani" onclick="switchView(&#39;poshtibani&#39;)" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+      <span class="font-label text-label-sm">پشتیبانی</span>
+    </button>
+    <button type="button" data-mnav="hesab" onclick="switchView(&#39;hesab&#39;)" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+      <span class="font-label text-label-sm">حساب</span>
+    </button>
+  </nav>
+
+  <!-- Practice Detail Modal -->
+  <div id="practice-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closePracticeModal()" class="fixed inset-0 z-50 bg-dark-surface-container-lowest/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain">
+    <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-t-xl sm:rounded-xl w-full max-w-2xl max-h-[870px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <header class="shrink-0 bg-dark-surface-container px-gutter-md py-3.5 border-b border-dark-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm shrink-0">متن</span>
+          <h2 id="modal-title" class="font-title text-title-md text-dark-on-surface truncate">عنوان</h2>
+        </div>
+        <button type="button" onclick="closePracticeModal()" aria-label="بستن" class="w-9 h-9 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex-1 overflow-y-auto overscroll-contain p-gutter-md flex flex-col gap-4">
+        <div id="modal-audio-box" hidden class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="toggleAudioPlay()" aria-label="پخش یا توقف" class="w-10 h-10 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span id="modal-play-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              </button>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-on-surface">فایل صوتی راهنما</span>
+                <span id="modal-audio-state" class="font-label text-label-sm text-dark-primary">آماده‌ی پخش</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="seekAudio(-15)" aria-label="۱۵ ثانیه عقب" class="w-8 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay_10</span>
+              </button>
+              <button type="button" onclick="seekAudio(15)" aria-label="۱۵ ثانیه جلو" class="w-8 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">forward_10</span>
+              </button>
+              <button id="modal-speed-btn" type="button" onclick="cycleAudioSpeed()" class="px-2 h-8 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-mono-sm">1x</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5" dir="ltr">
+            <span id="modal-audio-elapsed" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">00:00</span>
+            <div onclick="scrubAudio(event)" class="flex-1 h-2 rounded-full bg-dark-surface-container-highest cursor-pointer overflow-hidden">
+              <div id="modal-audio-progress" class="h-full bg-dark-primary rounded-full" style="width: 0%;"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">04:35</span>
+          </div>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap gap-2 pb-2 border-b border-dark-outline-variant">
+            <span id="modal-meta-duration" class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm"></span>
+            <span id="modal-meta-period" class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm"></span>
+          </div>
+          <p id="modal-body" class="font-body text-body-md text-dark-on-surface leading-relaxed whitespace-pre-line"></p>
+          <ol id="modal-steps" class="flex flex-col gap-2 pt-2 border-t border-dark-outline-variant list-none"></ol>
+        </div>
+        <textarea id="modal-note" rows="2" oninput="saveCurrentNote()" placeholder="یادداشت کوتاه امروز (اختیاری)..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface p-3 font-body text-body-md"></textarea>
+      </div>
+      <footer class="shrink-0 bg-dark-surface-container px-gutter-md py-3 border-t border-dark-outline-variant flex items-center justify-between gap-3">
+        <button type="button" onclick="closePracticeModal()" class="px-4 py-2 rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-lg">بستن</button>
+        <button id="modal-log-btn" type="button" onclick="togglePracticeComplete()" class="px-5 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">ثبت انجام امروز</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const toFa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    // Theme Toggle (Dark <-> Light)
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.classList.toggle('light');
+      root.classList.toggle('dark', !isLight);
+      document.getElementById('theme-toggle-icon').textContent = isLight ? 'dark_mode' : 'light_mode';
+      document.getElementById('theme-toggle-label').textContent = isLight ? 'حالت تاریک' : 'حالت روشن';
+    }
+
+    // View Navigation
+    function switchView(id) {
+      document.querySelectorAll('.app-view').forEach(el => el.hidden = el.id !== 'view-' + id);
+      document.querySelectorAll('.side-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === id;
+        btn.className = active
+          ? 'side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change'
+          : 'side-nav-btn w-full text-right flex items-center gap-3 px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change';
+      });
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === id;
+        btn.className = active
+          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md bg-dark-secondary-container text-dark-primary'
+          : 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-dark-on-surface-variant';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Zekr Logic
+    let zekrCount = 0;
+    function updateZekrUI() {
+      document.getElementById('zekr-big-count').textContent = toFa(zekrCount);
+      document.getElementById('zekr-pct').textContent = toFa(zekrCount) + '٪';
+      document.getElementById('zekr-progress-bar').style.width = Math.min(100, zekrCount) + '%';
+      document.getElementById('stepper-zekr-count').textContent = toFa(zekrCount) + ' از ۱۰۰';
+    }
+    function incrementZekr() { if (zekrCount < 100) { zekrCount++; updateZekrUI(); } }
+    function decrementZekr() { if (zekrCount > 0) { zekrCount--; updateZekrUI(); } }
+    function resetZekr() { zekrCount = 0; updateZekrUI(); }
+
+    // Khodsazi 25 Traits
+    const khodTraits = [
+      { id: 1, title: 'خوش‌خلقی و گشاده‌رویی', type: 'good', state: true },
+      { id: 2, title: 'ادای امانت و راستگویی', type: 'good', state: null },
+      { id: 3, title: 'شکرگزاری زبانی و قلبی', type: 'good', state: null },
+      { id: 4, title: 'یاری رساندن به دیگران', type: 'good', state: null },
+      { id: 5, title: 'فروتنی و تواضع در رفتار', type: 'good', state: null },
+      { id: 6, title: 'غیبت و بدگویی پشت سر دیگران', type: 'watch', state: null },
+      { id: 7, title: 'خشم و تندخویی ناگهانی', type: 'watch', state: null },
+      { id: 8, title: 'حسادت و چشم‌تنگی', type: 'watch', state: null },
+      { id: 9, title: 'دروغ‌گویی یا مبالغه', type: 'watch', state: null },
+      { id: 10, title: 'تکبر و خودبرتربینی', type: 'watch', state: null },
+      { id: 11, title: 'سرزنش و قضاوت عجولانه', type: 'watch', state: null },
+      { id: 12, title: 'اسراف در وقت و مال', type: 'watch', state: null },
+      { id: 13, title: 'بدبینی و سوءظن', type: 'watch', state: null },
+      { id: 14, title: 'تعلل و تنبلی در وظایف', type: 'watch', state: null },
+      { id: 15, title: 'سخن‌چینی و فاش کردن راز', type: 'watch', state: null },
+      { id: 16, title: 'فحاشی و کلام زشت', type: 'watch', state: null },
+      { id: 17, title: 'ریاکاری و جلب توجه', type: 'watch', state: null },
+      { id: 18, title: 'طمع و حرص بی‌جا', type: 'watch', state: null },
+      { id: 19, title: 'کینه و نبخشیدن', type: 'watch', state: null },
+      { id: 20, title: 'ناامیدی و شکایت مداوم', type: 'watch', state: null },
+      { id: 21, title: 'بیهوده‌گویی و پرحرفی', type: 'watch', state: null },
+      { id: 22, title: 'بی‌توجهی به حقوق خانواده', type: 'watch', state: null },
+      { id: 23, title: 'تمسخر و تحقیر دیگران', type: 'watch', state: null },
+      { id: 24, title: 'عجله و بی‌صبری', type: 'watch', state: null },
+      { id: 25, title: 'پیمان‌شکنی و خلف وعده', type: 'watch', state: null }
+    ];
+    let khodFilter = 'all';
+    let khodOneIdx = 0;
+
+    // Multi-Month Calendar & Edit/Lock Rule
+    const khodMonths = [
+      { name: 'مهر ۱۴۰۵', days: 30, offset: 4, today: null, missed: [7, 14, 21, 28] },
+      { name: 'آبان ۱۴۰۵', days: 30, offset: 6, today: null, missed: [6, 20] },
+      { name: 'آذر ۱۴۰۵', days: 30, offset: 1, today: null, missed: [5, 19, 26] },
+      { name: 'دی ۱۴۰۵', days: 30, offset: 3, today: 8, missed: [11] }
+    ];
+    let khodMonthIdx = 3; // دی ۱۴۰۵
+    let khodSelectedDay = 8; // سه‌شنبه ۸ دی (امروز)
+    const khodUnlockedDays = {}; // key: "monthIdx-day" -> true
+    const khodSavedDays = {}; // key: "monthIdx-day" -> true
+    const weekNames = ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+
+    function getDayStatus(mIdx, day) {
+      const m = khodMonths[mIdx];
+      const key = mIdx + '-' + day;
+      if (khodSavedDays[key]) return 'done';
+      if (m.today && day === m.today) return 'today';
+      if (m.today && day > m.today) return m.missed.includes(day) ? 'missed' : 'future';
+      return m.missed.includes(day) ? 'missed' : 'done';
+    }
+
+    function isSelectedDayEditable() {
+      const m = khodMonths[khodMonthIdx];
+      const key = khodMonthIdx + '-' + khodSelectedDay;
+      if (khodUnlockedDays[key]) return true;
+      if (m.today && khodSelectedDay === m.today && !khodSavedDays[key]) return true;
+      return false;
+    }
+
+    function changeKhodMonth(delta) {
+      khodMonthIdx = Math.max(0, Math.min(khodMonths.length - 1, khodMonthIdx + delta));
+      const m = khodMonths[khodMonthIdx];
+      khodSelectedDay = m.today || 1;
+      renderKhodCalendar();
+      renderKhod();
+    }
+
+    function toggleKhodCalendar() {
+      const cal = document.getElementById('khod-month-calendar');
+      const btn = document.getElementById('khod-cal-toggle-btn');
+      const lbl = document.getElementById('khod-cal-toggle-label');
+      const willShow = cal.hidden;
+      cal.hidden = !willShow;
+      btn.setAttribute('aria-expanded', String(willShow));
+      lbl.textContent = willShow ? 'بستن تقویم' : 'تقویم ماهانه';
+    }
+
+    function selectKhodDay(day) {
+      khodSelectedDay = day;
+      renderKhodCalendar();
+      renderKhod();
+    }
+
+    function handleKhodRuleAction() {
+      const key = khodMonthIdx + '-' + khodSelectedDay;
+      if (isSelectedDayEditable()) {
+        khodSavedDays[key] = true;
+        delete khodUnlockedDays[key];
+      } else {
+        khodUnlockedDays[key] = true;
+      }
+      renderKhodCalendar();
+      renderKhod();
+    }
+
+    function renderKhodCalendar() {
+      const m = khodMonths[khodMonthIdx];
+      document.getElementById('khod-month-label').textContent = m.name;
+
+      // 7-Day Strip around selected day (Saturday..Friday)
+      const strip = document.getElementById('khod-week-strip');
+      strip.innerHTML = '';
+      const selWeekday = (m.offset + khodSelectedDay - 1) % 7;
+      const weekStart = khodSelectedDay - selWeekday;
+      for (let i = 0; i < 7; i++) {
+        const d = weekStart + i;
+        const inMonth = d >= 1 && d <= m.days;
+        const st = inMonth ? getDayStatus(khodMonthIdx, d) : 'future';
+        const isSel = inMonth && d === khodSelectedDay;
+        const dotCls = st === 'done' ? 'bg-success' : st === 'today' ? 'bg-dark-primary' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !inMonth;
+        if (inMonth) btn.onclick = () => selectKhodDay(d);
+        btn.className = 'flex flex-col items-center gap-1 py-2 px-1 rounded-md transition-colors ' + (isSel ? 'bg-dark-surface-container ring-2 ring-dark-primary' : 'hover:bg-dark-surface-container') + (!inMonth ? ' opacity-30' : '');
+        btn.innerHTML = `
+          <span class="font-label text-label-sm ${i === 6 ? 'text-dark-error' : isSel ? 'text-dark-primary' : 'text-dark-on-surface-variant'}">${weekNames[i]}</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums">${inMonth ? toFa(d) : '—'}</span>
+          <span class="w-2.5 h-2.5 rounded-full ${dotCls}"></span>
+        `;
+        strip.appendChild(btn);
+      }
+
+      // Full Month Grid
+      const grid = document.getElementById('khod-month-grid');
+      grid.innerHTML = '';
+      for (let pad = 0; pad < m.offset; pad++) {
+        grid.appendChild(document.createElement('div'));
+      }
+      for (let d = 1; d <= m.days; d++) {
+        const st = getDayStatus(khodMonthIdx, d);
+        const isSel = d === khodSelectedDay;
+        const dotCls = st === 'done' ? 'bg-success' : st === 'today' ? 'bg-dark-primary' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = () => selectKhodDay(d);
+        cell.className = 'flex flex-col items-center justify-center gap-1 py-1.5 rounded-md font-label text-label-sm tabular-nums ' + (isSel ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high');
+        cell.innerHTML = `<span>${toFa(d)}</span><span class="w-2 h-2 rounded-full ${isSel ? 'bg-dark-on-primary-container' : dotCls}"></span>`;
+        grid.appendChild(cell);
+      }
+
+      // Update Edit & Save Rule Bar
+      const st = getDayStatus(khodMonthIdx, khodSelectedDay);
+      const editable = isSelectedDayEditable();
+      const dayLabel = weekNames[selWeekday] + ' ' + toFa(khodSelectedDay) + ' ' + m.name.split(' ')[0];
+      const ruleEl = document.getElementById('khod-rule-text');
+      const pillEl = document.getElementById('khod-day-status-pill');
+      const actBtn = document.getElementById('khod-day-action-btn');
+
+      if (editable) {
+        ruleEl.textContent = dayLabel + (st === 'today' ? ' (امروز)' : '') + ' · در حال ثبت و تغییر (پس از ثبت نهایی قفل می‌شود).';
+        pillEl.textContent = 'قابل ویرایش';
+        pillEl.className = 'px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm';
+        actBtn.textContent = st === 'today' ? 'ثبت نهایی امروز' : 'ذخیره و قفل روز';
+        actBtn.className = 'px-3 py-1.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm';
+      } else if (st === 'missed') {
+        ruleEl.textContent = dayLabel + ' · مهلت ثبت گذشته و قفل است؛ برای ثبت جبرانی باز کنید.';
+        pillEl.textContent = 'انجام‌نشده · قفل';
+        pillEl.className = 'px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+        actBtn.textContent = 'باز کردن برای ثبت جبرانی';
+        actBtn.className = 'px-3 py-1.5 rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+      } else {
+        ruleEl.textContent = dayLabel + ' · ثبت و قفل شده (طبق قانون، تغییر فقط با بازگشایی مجاز است).';
+        pillEl.textContent = 'ثبت‌شده · قفل';
+        pillEl.className = 'px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        actBtn.textContent = 'باز کردن برای ویرایش';
+        actBtn.className = 'px-3 py-1.5 rounded-md bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm';
+      }
+    }
+
+    function renderKhod() {
+      const done = khodTraits.filter(t => t.state !== null).length;
+      const editable = isSelectedDayEditable();
+      document.getElementById('khod-done-badge').textContent = toFa(done) + ' از ۲۵';
+      document.getElementById('stepper-khod-count').textContent = toFa(done) + ' از ۲۵';
+      const list = document.getElementById('khod-list-container');
+      list.innerHTML = '';
+      khodTraits.filter(t => khodFilter === 'all' || t.type === khodFilter).forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-2 ' + (!editable ? 'opacity-70' : '');
+        const disAttr = editable ? '' : 'disabled';
+        card.innerHTML = `
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-label text-label-sm ${t.type === 'good' ? 'text-success' : 'text-warning'}">${t.type === 'good' ? 'صفت خوب' : 'صفت مراقبتی'}</span>
+            <span class="font-body text-body-md text-dark-on-surface truncate">${t.title}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" ${disAttr} onclick="setKhodState(${t.id}, true)" class="px-2.5 py-1 rounded-md font-label text-label-sm ${t.state === true ? 'bg-success-container text-on-success-container' : 'bg-dark-surface-container text-dark-on-surface-variant'} ${!editable ? 'cursor-not-allowed' : ''}">بله</button>
+            <button type="button" ${disAttr} onclick="setKhodState(${t.id}, false)" class="px-2.5 py-1 rounded-md font-label text-label-sm ${t.state === false ? 'bg-dark-error-container text-dark-on-error-container' : 'bg-dark-surface-container text-dark-on-surface-variant'} ${!editable ? 'cursor-not-allowed' : ''}">خیر</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      const cur = khodTraits[khodOneIdx];
+      document.getElementById('khod-one-idx').textContent = 'مورد ' + toFa(khodOneIdx + 1) + ' از ۲۵';
+      document.getElementById('khod-one-title').textContent = cur.title;
+    }
+    function setKhodState(id, val) {
+      if (!isSelectedDayEditable()) return;
+      const item = khodTraits.find(t => t.id === id);
+      if (item) item.state = item.state === val ? null : val;
+      renderKhod();
+    }
+    function setKhodFilter(f) {
+      khodFilter = f;
+      document.querySelectorAll('.khod-filter-chip').forEach(btn => {
+        const a = btn.dataset.kfilter === f;
+        btn.className = a
+          ? 'khod-filter-chip px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+          : 'khod-filter-chip px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm';
+      });
+      renderKhod();
+    }
+    function setKhodMode(m) {
+      document.getElementById('khod-list-container').hidden = m === 'one';
+      document.getElementById('khod-one-container').hidden = m !== 'one';
+      document.getElementById('khod-mode-all').className = m === 'all' ? 'px-3 py-1 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm' : 'px-3 py-1 rounded-md text-dark-on-surface-variant font-label text-label-sm';
+      document.getElementById('khod-mode-one').className = m === 'one' ? 'px-3 py-1 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm' : 'px-3 py-1 rounded-md text-dark-on-surface-variant font-label text-label-sm';
+    }
+    function toggleOneKhod(val) { if (!isSelectedDayEditable()) return; khodTraits[khodOneIdx].state = val; stepKhodOne(1); }
+    function stepKhodOne(d) { khodOneIdx = (khodOneIdx + d + khodTraits.length) % khodTraits.length; renderKhod(); }
+    renderKhodCalendar();
+
+    // Gozaresh Interactive Days
+    const gDays = [
+      { day: 'شنبه ۵ دی', badge: 'ثبت‌شده', cls: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khod: 'خودسازی: ۲۲ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      { day: 'یک‌شنبه ۶ دی', badge: 'ثبت‌شده', cls: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khod: 'خودسازی: ۲۴ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      { day: 'دوشنبه ۷ دی', badge: 'ثبت‌شده', cls: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۹۰ از ۱۰۰', khod: 'خودسازی: ۲۰ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      { day: 'سه‌شنبه ۸ دی (امروز)', badge: 'در حال انجام', cls: 'bg-dark-secondary-container text-dark-primary', zekr: 'ذکر: ۶۰ از ۱۰۰', khod: 'خودسازی: ۱۵ از ۲۵', tamrin: 'تمرینات: ۲ از ۳' },
+      { day: 'چهارشنبه ۹ دی', badge: 'ثبت‌شده', cls: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khod: 'خودسازی: ۲۵ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      { day: 'پنج‌شنبه ۱۰ دی', badge: 'ثبت‌شده', cls: 'bg-success-container text-on-success-container', zekr: 'ذکر: ۱۰۰ از ۱۰۰', khod: 'خودسازی: ۲۱ از ۲۵', tamrin: 'تمرینات: ۳ از ۳' },
+      { day: 'جمعه ۱۱ دی', badge: 'انجام‌نشده', cls: 'bg-dark-error-container text-dark-on-error-container', zekr: 'ذکر: ۰ از ۱۰۰', khod: 'خودسازی: ۰ از ۲۵', tamrin: 'تمرینات: ۰ از ۳' }
+    ];
+    function selectGozareshDay(idx) {
+      const d = gDays[idx];
+      document.getElementById('g-detail-day').textContent = d.day;
+      const b = document.getElementById('g-detail-badge');
+      b.textContent = d.badge;
+      b.className = 'px-2.5 py-0.5 rounded-full font-label text-label-sm ' + d.cls;
+      document.getElementById('g-detail-zekr').textContent = d.zekr;
+      document.getElementById('g-detail-khod').textContent = d.khod;
+      document.getElementById('g-detail-tamrin').textContent = d.tamrin;
+      document.querySelectorAll('.g-bar-btn').forEach((btn, i) => {
+        btn.classList.toggle('bg-dark-surface-container', i === idx);
+        btn.classList.toggle('ring-1', i === idx);
+        btn.classList.toggle('ring-dark-primary', i === idx && idx !== 6);
+        btn.classList.toggle('ring-dark-error', i === idx && idx === 6);
+      });
+    }
+
+    // Tamrinat & Modal Logic
+    const practices = {
+      p1: { title: 'تمرین اول: ختم ذکر یونسیه', badge: 'صوت', hasAudio: true, isMain: true, duration: 'مدت: حدود ۱۰ دقیقه', period: 'هفته اول و دوم', body: '«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ»\n\nدر سکوت بنشینید و همراه با فایل صوتی راهنما ذکر را با حضور قلب تکرار کنید.', steps: ['رو به قبله بنشینید و نفس عمیق بکشید.', 'فایل صوتی را پخش کرده و همراه آن تکرار نمایید.'] },
+      p2: { title: 'تمرین دوم: آماده‌سازی کالبد', badge: 'متن', hasAudio: false, isMain: true, duration: 'مدت: ۱۵ دقیقه', period: 'هفته اول و دوم', body: 'بدن را در وضعیت راحت قرار دهید و از نوک انگشتان پا تا سر هر بخش را آگاهانه رها کنید.', steps: ['به پشت دراز بکشید.', 'عضلات را به نوبت رها کنید.'] },
+      p3: { title: 'تمرین سوم: کنترل زبان', badge: 'متن', hasAudio: false, isMain: true, duration: 'در طول روز', period: 'هفته اول و دوم', body: 'پیش از هر سخن سه ثانیه مکث کنید: آیا این حرف لازم، صادقانه و مهربانانه است؟', steps: ['پیش از پاسخ نفس عمیق بکشید.', 'از قضاوت شتاب‌زده پرهیز کنید.'] },
+      d1: { title: 'دعای صبحگاهی و شکرگزاری', badge: 'دعا', hasAudio: false, isMain: false, duration: 'صبحگاه', period: 'دعاهای هر روز', body: 'خداوندا سپاسگزارم برای نفسی دوباره و نوری تازه. امروز را با توکل به تو آغاز می‌کنم.', steps: ['سه نعمت امروز را یادآوری کنید.'] },
+      d2: { title: 'دعای شکرگزاری نیم‌روزی', badge: 'دعا', hasAudio: false, isMain: false, duration: 'میانه روز', period: 'دعاهای هر روز', body: 'پروردگارا در میانه‌ی روز مکث می‌کنم تا بابت داشته‌ها و همراهانم شکرگزار باشم.', steps: ['۲ دقیقه مکث و آرامش.'] },
+      d3: { title: 'دعای شبانه و تزکیه نفس', badge: 'دعا', hasAudio: false, isMain: false, duration: 'پیش از خواب', period: 'دعاهای هر روز', body: 'خداوندا در پایان این روز خود را به تو می‌سپارم. اگر خطایی سر زد ببخش و شبم را آرام بگردان.', steps: ['اتفاقات امروز را ببخشید و رها کنید.'] },
+      edu1: { title: 'هندسه مقدسه — مطالب آموزشی', badge: 'تصویر', hasAudio: false, isMain: false, duration: '۵ دقیقه', period: 'مطالب آموزشی', body: 'هندسه مقدسه به الگوهای هماهنگ در طبیعت می‌پردازد که تمرکز ذهن و آرامش درونی را تقویت می‌کند.', steps: ['روزانه ۵ دقیقه به تقارن الگوها بنگرید.'] }
+    };
+    const completed = {}, notes = {};
+    let activeKey = null, isPlaying = false, audioSeconds = 0, audioTimer = null, audioSpeed = 1;
+    const audioDuration = 275;
+    let selectedPeriod = 'all', selectedPractice = 'all', onlyUndone = false;
+
+    function formatTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+    function renderAudioUI() {
+      document.getElementById('modal-audio-elapsed').textContent = formatTime(audioSeconds);
+      document.getElementById('modal-audio-progress').style.width = Math.min(100, (audioSeconds / audioDuration) * 100) + '%';
+      document.getElementById('modal-play-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('modal-audio-state').textContent = isPlaying ? 'در حال پخش (' + audioSpeed + 'x)' : 'آماده‌ی پخش';
+    }
+    function stopAudioTimer() { if (audioTimer) { clearInterval(audioTimer); audioTimer = null; } }
+    function openPracticeModal(k) {
+      activeKey = k; const it = practices[k];
+      document.getElementById('modal-title').textContent = it.title;
+      document.getElementById('modal-badge').textContent = it.badge;
+      document.getElementById('modal-meta-duration').textContent = it.duration;
+      document.getElementById('modal-meta-period').textContent = it.period;
+      document.getElementById('modal-body').textContent = it.body;
+      const ul = document.getElementById('modal-steps'); ul.innerHTML = '';
+      it.steps.forEach((s, i) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2 font-body text-body-md text-dark-on-surface-variant';
+        li.innerHTML = `<span class="w-5 h-5 rounded-full bg-dark-secondary-container text-dark-primary flex items-center justify-center font-label text-label-sm shrink-0">${toFa(i + 1)}</span><span>${s}</span>`;
+        ul.appendChild(li);
+      });
+      document.getElementById('modal-note').value = notes[k] || '';
+      document.getElementById('modal-audio-box').hidden = !it.hasAudio;
+      stopAudioTimer(); isPlaying = false; audioSeconds = 0; audioSpeed = 1;
+      document.getElementById('modal-speed-btn').textContent = '1x';
+      renderAudioUI();
+      updateModalButton();
+      document.getElementById('practice-modal').hidden = false;
+      document.body.classList.add('overflow-hidden');
+    }
+    function saveCurrentNote() { if (activeKey) notes[activeKey] = document.getElementById('modal-note').value; }
+    function closePracticeModal() { document.getElementById('practice-modal').hidden = true; document.body.classList.remove('overflow-hidden'); isPlaying = false; stopAudioTimer(); }
+    function toggleAudioPlay() {
+      isPlaying = !isPlaying; stopAudioTimer();
+      if (isPlaying) audioTimer = setInterval(() => { audioSeconds = Math.min(audioDuration, audioSeconds + 1); if (audioSeconds >= audioDuration) { isPlaying = false; stopAudioTimer(); } renderAudioUI(); }, Math.round(1000 / audioSpeed));
+      renderAudioUI();
+    }
+    function seekAudio(d) { audioSeconds = Math.max(0, Math.min(audioDuration, audioSeconds + d)); renderAudioUI(); }
+    function scrubAudio(e) { const r = e.currentTarget.getBoundingClientRect(); audioSeconds = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audioDuration); renderAudioUI(); }
+    function cycleAudioSpeed() { const sp = [1, 1.25, 1.5]; audioSpeed = sp[(sp.indexOf(audioSpeed) + 1) % sp.length]; document.getElementById('modal-speed-btn').textContent = audioSpeed + 'x'; if (isPlaying) { toggleAudioPlay(); toggleAudioPlay(); } else renderAudioUI(); }
+    function updateModalButton() {
+      const done = !!completed[activeKey], btn = document.getElementById('modal-log-btn');
+      btn.textContent = done ? 'ثبت شده · لغو ثبت' : 'ثبت انجام امروز';
+      btn.className = done ? 'px-5 py-2 rounded-md bg-success-container text-on-success-container font-label text-label-lg' : 'px-5 py-2 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg';
+    }
+    function togglePracticeComplete() {
+      if (!activeKey) return;
+      completed[activeKey] = !completed[activeKey];
+      const st = document.getElementById('status-' + activeKey), card = document.getElementById('card-' + activeKey);
+      if (st) {
+        st.textContent = completed[activeKey] ? 'انجام شد' : 'انجام‌نشده';
+        st.className = 'self-start px-2.5 py-0.5 rounded-full font-label text-label-sm ' + (completed[activeKey] ? 'bg-success-container text-on-success-container' : 'bg-dark-error-container text-dark-on-error-container');
+      }
+      if (card) { card.classList.toggle('border-success', !!completed[activeKey]); card.classList.toggle('border-dark-error', !completed[activeKey]); }
+      const cnt = ['p1', 'p2', 'p3'].filter(k => completed[k]).length;
+      document.getElementById('tamrin-done-count').textContent = 'امروز ' + toFa(cnt) + ' از ۳ انجام شده';
+      document.getElementById('stepper-tamrin-count').textContent = toFa(cnt) + ' از ۳';
+      updateModalButton(); applyTamrinatFilters();
+    }
+    function setPeriodFilter(p) { selectedPeriod = p; if (p !== 'all' && p !== 'week1') selectedPractice = 'all'; applyTamrinatFilters(); }
+    function setPracticeFilter(p) { selectedPractice = p; if (p !== 'all') selectedPeriod = 'week1'; applyTamrinatFilters(); }
+    function toggleUndoneFilter() { onlyUndone = !onlyUndone; applyTamrinatFilters(); }
+    function applyTamrinatFilters() {
+      document.querySelectorAll('.period-chip').forEach(b => b.className = b.dataset.period === selectedPeriod ? 'period-chip px-3 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm' : 'period-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm');
+      document.querySelectorAll('.practice-chip').forEach(b => b.className = b.dataset.practice === selectedPractice ? 'practice-chip px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-primary font-label text-label-sm' : 'practice-chip px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm');
+      const ub = document.getElementById('undone-filter-btn');
+      ub.setAttribute('aria-pressed', String(onlyUndone));
+      ub.className = onlyUndone ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-error-container text-dark-on-error-container border border-dark-error font-label text-label-sm' : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm';
+      let vp = 0, vd = 0;
+      ['p1', 'p2', 'p3'].forEach(k => { const c = document.getElementById('card-' + k); c.hidden = (selectedPractice !== 'all' && selectedPractice !== k) || (onlyUndone && !!completed[k]); if (!c.hidden) vp++; });
+      ['d1', 'd2', 'd3'].forEach(k => { const c = document.getElementById('card-' + k); c.hidden = onlyUndone && !!completed[k]; if (!c.hidden) vd++; });
+      document.getElementById('sec-period1').hidden = !(selectedPeriod === 'all' || selectedPeriod === 'week1') || (onlyUndone && vp === 0);
+      document.getElementById('sec-prayers').hidden = !(selectedPeriod === 'all' || selectedPeriod === 'prayers') || (onlyUndone && vd === 0);
+      document.getElementById('sec-edu').hidden = !(selectedPeriod === 'all' || selectedPeriod === 'edu') || onlyUndone;
+    }
+
+    // Support Chat
+    function sendSupportMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('support-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const div = document.createElement('div');
+      div.className = 'self-end bg-dark-primary-container text-dark-on-primary-container rounded-lg p-3 max-w-lg font-body text-body-md';
+      div.textContent = txt;
+      document.getElementById('support-thread').appendChild(div);
+      inp.value = '';
+    }
+
+    renderKhod();
+  </script>
+
+
+</body></html>
