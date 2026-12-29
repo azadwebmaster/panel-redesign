@@ -1915,6 +1915,7 @@ input:where([type='file']):focus {
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
                 </button>
                 <span id="khod-month-label" class="font-title text-title-md text-dark-on-surface min-w-[96px] text-center">دی ۱۴۰۵</span>
+                <span id="khod-month-g" dir="ltr" class="font-label text-label-sm text-dark-on-surface-variant"></span>
                 <button type="button" onclick="changeKhodMonth(1)" aria-label="ماه بعد" class="w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary flex items-center justify-center">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
                 </button>
@@ -1931,7 +1932,7 @@ input:where([type='file']):focus {
             <!-- Expandable Full Month Calendar -->
             <div id="khod-month-calendar" hidden class="pt-3 border-t border-dark-outline-variant flex flex-col gap-2">
               <div class="grid grid-cols-7 gap-1 text-center font-label text-label-sm text-dark-on-surface-variant">
-                <span>ش</span><span>۱ش</span><span>۲ش</span><span>۳ش</span><span>۴ش</span><span>۵ش</span><span class="text-dark-error">ج</span>
+                <span>ش</span><span>۱ش</span><span>۲ش</span><span>۳ش</span><span>۴ش</span><span>۵ش</span><span>ج</span>
               </div>
               <div id="khod-month-grid" class="grid grid-cols-7 gap-1"></div>
             </div>
@@ -2041,7 +2042,7 @@ input:where([type='file']):focus {
               </button>
               <button type="button" onclick="selectGozareshDay(6)" class="g-bar-btn flex flex-col items-center gap-1.5 h-full justify-end p-1 rounded-md hover:bg-dark-surface-container">
                 <div class="w-full max-w-[32px] bg-dark-error rounded-t-md" style="height: 20%;"></div>
-                <span class="font-label text-label-sm text-dark-error">جمعه</span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">جمعه</span>
               </button>
             </div>
 
@@ -2367,15 +2368,17 @@ input:where([type='file']):focus {
 
     // Multi-Month Calendar & Edit/Lock Rule
     const khodMonths = [
-      { name: 'مهر ۱۴۰۵', days: 30, offset: 4, today: null, missed: [7, 14, 21, 28] },
-      { name: 'آبان ۱۴۰۵', days: 30, offset: 6, today: null, missed: [6, 20] },
-      { name: 'آذر ۱۴۰۵', days: 30, offset: 1, today: null, missed: [5, 19, 26] },
-      { name: 'دی ۱۴۰۵', days: 30, offset: 3, today: 8, missed: [11] }
+      { name: 'مهر ۱۴۰۵', g: '2026-09-23', days: 30, offset: 4, today: null, missed: [7, 14, 21, 28] },
+      { name: 'آبان ۱۴۰۵', g: '2026-10-23', days: 30, offset: 6, today: null, missed: [6, 20] },
+      { name: 'آذر ۱۴۰۵', g: '2026-11-22', days: 30, offset: 1, today: null, missed: [5, 19, 26] },
+      { name: 'دی ۱۴۰۵', g: '2026-12-22', days: 30, offset: 3, today: 8, missed: [3] }
     ];
     let khodMonthIdx = 3; // دی ۱۴۰۵
     let khodSelectedDay = 8; // سه‌شنبه ۸ دی (امروز)
     const khodUnlockedDays = {}; // key: "monthIdx-day" -> true
     const khodSavedDays = {}; // key: "monthIdx-day" -> true
+    const gDate = (m, d) => { const x = new Date(m.g + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + d - 1); return x; };
+    const gFmt = (x, o) => x.toLocaleDateString('en-GB', Object.assign({ timeZone: 'UTC' }, o));
     const weekNames = ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
 
     function getDayStatus(mIdx, day) {
@@ -2434,6 +2437,7 @@ input:where([type='file']):focus {
     function renderKhodCalendar() {
       const m = khodMonths[khodMonthIdx];
       document.getElementById('khod-month-label').textContent = m.name;
+      document.getElementById('khod-month-g').textContent = gFmt(gDate(m, 1), { day: 'numeric', month: 'short' }) + ' – ' + gFmt(gDate(m, m.days), { day: 'numeric', month: 'short', year: 'numeric' });
 
       // 7-Day Strip around selected day (Saturday..Friday)
       const strip = document.getElementById('khod-week-strip');
@@ -2445,15 +2449,16 @@ input:where([type='file']):focus {
         const inMonth = d >= 1 && d <= m.days;
         const st = inMonth ? getDayStatus(khodMonthIdx, d) : 'future';
         const isSel = inMonth && d === khodSelectedDay;
-        const dotCls = st === 'done' ? 'bg-success' : st === 'today' ? 'bg-dark-primary' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
+        const dotCls = st === 'done' ? 'bg-success' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = !inMonth;
         if (inMonth) btn.onclick = () => selectKhodDay(d);
         btn.className = 'flex flex-col items-center gap-1 py-2 px-1 rounded-md transition-colors ' + (isSel ? 'bg-dark-surface-container ring-2 ring-dark-primary' : 'hover:bg-dark-surface-container') + (!inMonth ? ' opacity-30' : '');
         btn.innerHTML = `
-          <span class="font-label text-label-sm ${i === 6 ? 'text-dark-error' : isSel ? 'text-dark-primary' : 'text-dark-on-surface-variant'}">${weekNames[i]}</span>
+          <span class="font-label text-label-sm ${isSel ? 'text-dark-primary' : 'text-dark-on-surface-variant'}">${weekNames[i]}</span>
           <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums">${inMonth ? toFa(d) : '—'}</span>
+          <span class="font-mono text-dark-on-surface-variant" style="font-size:10px;line-height:12px;white-space:nowrap" dir="ltr">${inMonth ? gFmt(gDate(m, d), { day: 'numeric', month: 'short' }) : ''}</span>
           <span class="w-2.5 h-2.5 rounded-full ${dotCls}"></span>
         `;
         strip.appendChild(btn);
@@ -2468,12 +2473,12 @@ input:where([type='file']):focus {
       for (let d = 1; d <= m.days; d++) {
         const st = getDayStatus(khodMonthIdx, d);
         const isSel = d === khodSelectedDay;
-        const dotCls = st === 'done' ? 'bg-success' : st === 'today' ? 'bg-dark-primary' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
+        const dotCls = st === 'done' ? 'bg-success' : st === 'missed' ? 'bg-dark-error' : 'bg-dark-outline-variant';
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.onclick = () => selectKhodDay(d);
         cell.className = 'flex flex-col items-center justify-center gap-1 py-1.5 rounded-md font-label text-label-sm tabular-nums ' + (isSel ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high');
-        cell.innerHTML = `<span>${toFa(d)}</span><span class="w-2 h-2 rounded-full ${isSel ? 'bg-dark-on-primary-container' : dotCls}"></span>`;
+        cell.innerHTML = `<span>${toFa(d)}</span><span class="font-mono" style="font-size:10px;line-height:12px;opacity:.75;white-space:nowrap" dir="ltr">${gFmt(gDate(m, d), { day: 'numeric', month: 'short' })}</span><span class="w-2 h-2 rounded-full ${isSel ? 'bg-dark-on-primary-container' : dotCls}"></span>`;
         grid.appendChild(cell);
       }
 
@@ -2702,6 +2707,7 @@ input:where([type='file']):focus {
 #x-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 20px;background:#452700;color:#FDE68A;font-size:13px;line-height:22px}
 #x-banner button{font-size:18px;min-width:32px;min-height:32px}
 #support-input{min-width:0}
+@media(max-width:360px){#khod-week-strip span,#khod-month-grid span{font-size:9px!important;letter-spacing:-.3px}#khod-week-strip,#khod-month-grid{gap:2px}#khod-week-strip button{padding-inline:0}}
 #x-toast{position:fixed;inset-inline:16px;bottom:84px;margin:auto;max-width:420px;z-index:60;padding:12px 16px;border-radius:12px;background:#064E3B;color:#A7F3D0;text-align:center;font-size:14px;box-shadow:0 8px 24px #0006}
 html.light .x-btn{background:#EDEDF9;border-color:#C3C6D7;color:#434655}
 html.light .x-btn[aria-pressed="true"]{border-color:#047857;color:#047857}
